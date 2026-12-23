@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="handbook">
+<title>中1理科｜第1章「光の世界」・第2章「音の世界」インタラクティブ演習問題集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Public+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Handbook style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --secondary: #4c2c92;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+
+  --data-1: #1a569e;
+  --data-2: #c75a0a;
+  --data-3: #28a197;
+  --data-4: #4c2c92;
+  --data-context: #b1b4b6;
+
+  --font-headline: 'Noto Sans JP', 'Public Sans', sans-serif;
+  --font-body: 'Noto Sans JP', 'Public Sans', sans-serif;
+  --font-label: 'Public Sans', 'Noto Sans JP', sans-serif;
+
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --button-ground: 0 2px 0 #091526;
+  --button-ground-secondary: 0 2px 0 #858686;
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+  /* 3. Shared tokens */
+  --positive: #00703c;
+  --positive-bg: #e6f4ec;
+  --error-bg: #fceae7;
+  --warning: #b54708;
+  --warning-bg: #fef6e6;
+  --focus: var(--primary);
+
+  /* Type scale for Focused Tool */
+  --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+  --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+  --subhead-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+  --label-size: 0.78rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Handbook Header & Index Rule */
+.workbook-header {
+  border-top: var(--top-index-rule);
+  padding-top: var(--space-md);
+}
+.index-header {
+  border-bottom: 1px solid var(--on-surface);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.index-badge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.status-tag {
+  display: inline-block;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+}
+.status-tag--ch1 {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.status-tag--ch2 {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-left: 3px solid var(--data-3);
+}
+
+h1.page-title {
+  margin: 0 0 var(--space-sm) 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+}
+.page-lede {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+  font-size: var(--body-size);
+}
+
+/* KPI / Progress Strip (Handbook Inset Panels) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.inset-kpi {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+.inset-kpi--positive {
+  border-left-color: var(--positive);
+}
+.inset-kpi--ch1 {
+  border-left-color: var(--data-1);
+}
+.inset-kpi--ch2 {
+  border-left-color: var(--data-3);
+}
+.kpi-label {
+  display: block;
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.kpi-value {
+  display: block;
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.kpi-sub {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Filter & Control Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-md) 0;
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Handbook Grounded Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  font-size: var(--body-size);
+  line-height: 1.2;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  background: var(--tertiary);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn--secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--button-ground-secondary);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+.btn--active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--button-ground);
+}
+.btn--active:hover:not(:disabled) {
+  background: var(--primary);
+}
+.btn--danger {
+  background: var(--error);
+  color: var(--on-error);
+  box-shadow: var(--button-ground);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--on-surface);
+}
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.q-nav-btn:focus-visible,
+.choice-label:focus-within,
+.grid-hit:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+/* Main 2-column Asymmetric Workspace */
+.workspace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Question Navigator Strip */
+.q-nav-panel {
+  margin-bottom: var(--space-lg);
+}
+.q-nav-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.q-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.q-nav-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 2px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+.q-nav-btn:hover {
+  border-color: var(--outline);
+}
+.q-nav-btn.is-current {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.q-nav-btn.is-correct {
+  border-color: var(--positive);
+  background: var(--positive-bg);
+  color: var(--positive);
+}
+.q-nav-btn.is-correct.is-current {
+  background: var(--positive);
+  color: var(--on-primary);
+}
+.q-nav-btn.is-wrong {
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+.q-nav-btn.is-wrong.is-current {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Question Container */
+.question-card {
+  border-top: 4px solid var(--primary);
+  padding-top: var(--space-lg);
+}
+.q-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 var(--space-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.step-badge--sm {
+  min-width: 24px;
+  height: 24px;
+  font-size: 0.78rem;
+}
+.q-title {
+  margin: 0 0 var(--space-md) 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--on-surface);
+}
+.q-stem {
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 66ch;
+  font-size: var(--body-size);
+}
+
+/* Visual Figure / Grid Diagram Container */
+.diagram-box {
+  background: var(--surface-container-low);
+  border-left: var(--inset-rule);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.diagram-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.diagram-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+.diagram-caption {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.svg-wrap {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-sm);
+  overflow: hidden;
+}
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+}
+
+/* Interactive Grid Controls */
+.grid-instruction {
+  margin: var(--space-sm) 0 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary);
+}
+.grid-hit {
+  cursor: pointer;
+}
+.grid-hit:hover .hit-ring {
+  stroke: var(--tertiary);
+  stroke-width: 3;
+}
+
+/* Sub-questions & Inputs */
+.subq-list {
+  display: grid;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.subq-block {
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-lg);
+}
+.subq-block:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.subq-prompt {
+  font-weight: 700;
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+.subq-num {
+  display: inline-block;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  padding: 0 var(--space-sm);
+  margin-right: var(--space-xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Choice Options */
+.choice-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 46px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 2px solid var(--outline);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.choice-label:hover {
+  background: var(--surface-container-low);
+}
+.choice-label.is-selected {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.choice-label.is-correct-choice {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+}
+.choice-label.is-wrong-choice {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+.choice-label input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Number / Text Inputs */
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--on-surface);
+}
+.field-hint {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.text-input,
+.number-input,
+.essay-input {
+  background: var(--background);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  color: var(--on-surface);
+}
+.number-input {
+  width: 170px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.text-input {
+  min-width: 240px;
+  max-width: 100%;
+}
+.essay-input {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.unit-tag {
+  font-weight: 700;
+  padding-bottom: 10px;
+  color: var(--on-surface);
+}
+
+/* Instant Feedback Banner */
+.feedback-banner {
+  margin-top: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 5px solid var(--outline);
+  background: var(--surface-container-low);
+}
+.feedback-banner--correct {
+  border-left-color: var(--positive);
+  background: var(--positive-bg);
+}
+.feedback-banner--wrong {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+}
+.feedback-banner--partial {
+  border-left-color: var(--warning);
+  background: var(--warning-bg);
+}
+.feedback-heading {
+  margin: 0 0 var(--space-xs) 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.feedback-heading--correct { color: var(--positive); }
+.feedback-heading--wrong { color: var(--error); }
+.feedback-heading--partial { color: var(--warning); }
+
+/* Action Row */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+
+/* Explanation, Pitfall, Essay Sample Panels */
+.explanation-stack {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.inset-panel {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+.inset-panel--pitfall {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+}
+.inset-panel--essay {
+  border-left-color: var(--positive);
+  background: var(--positive-bg);
+}
+.panel-heading {
+  margin: 0 0 var(--space-sm) 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.panel-heading--pitfall {
+  color: var(--error);
+}
+.panel-heading--essay {
+  color: var(--positive);
+}
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.step-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: start;
+}
+.keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.kw-chip {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+}
+.kw-chip.is-hit {
+  border-color: var(--positive);
+  background: var(--positive);
+  color: var(--on-primary);
+}
+
+/* Interactive Sandbox inside Diagram (Lens / Wave) */
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+.sim-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.sim-control-group input[type="range"] {
+  width: 100%;
+  min-height: 36px;
+  accent-color: var(--primary);
+}
+.sim-readout {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Sidebar Reference & Study Summary */
+.sidebar-panel {
+  display: grid;
+  gap: var(--space-lg);
+}
+.ref-section {
+  border-top: 3px solid var(--on-surface);
+  padding-top: var(--space-md);
+}
+.ref-title {
+  margin: 0 0 var(--space-sm) 0;
+  font-size: var(--subhead-size);
+  font-weight: 800;
+}
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.summary-table th,
+.summary-table td {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+  text-align: left;
+  vertical-align: top;
+}
+.summary-table th {
+  font-weight: 700;
+  color: var(--on-surface);
+  width: 44%;
+  padding-right: var(--space-sm);
+}
+.summary-table td {
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.essay-selfcheck-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* Footer */
+.workbook-footer {
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--space-md);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .workspace-layout {
+    grid-template-columns: 1fr;
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+  <header class="workbook-header">
+    <div class="index-header">
+      <div class="index-badge-row">
+        <span class="status-tag">中学1年 理科｜単元3 身のまわりの現象</span>
+        <span id="save-status-badge" class="status-tag">学習記録：自動保存対応</span>
+      </div>
+      <span id="header-progress-label">全14問・即時判定モード</span>
+    </div>
+    <h1 class="page-title">第1章「光の世界」・第2章「音の世界」インタラクティブ演習問題集</h1>
+    <p class="page-lede">
+      作図グリッド・オシロスコープ波形・計算問題・記述思考問題を14問収録。解答を選択または入力すると即座に正誤を判定し、ステップ解説と「ひっかけ防止アドバイス」を確認できます。
+    </p>
+  </header>
+
+  <!-- KPI Progress Strip -->
+  <section class="kpi-strip" aria-label="学習進捗サマリー">
+    <div class="inset-kpi">
+      <span class="kpi-label">全体の達成率</span>
+      <span class="kpi-value" id="kpi-total-answered">0 / 14 問</span>
+      <span class="kpi-sub" id="kpi-total-rate">解答率 0%</span>
+    </div>
+    <div class="inset-kpi inset-kpi--positive">
+      <span class="kpi-label">正解数・正答率</span>
+      <span class="kpi-value" id="kpi-correct-count">0 問正解</span>
+      <span class="kpi-sub" id="kpi-correct-rate">まずは1問目から挑戦しよう</span>
+    </div>
+    <div class="inset-kpi inset-kpi--ch1">
+      <span class="kpi-label">第1章 光の世界（7問）</span>
+      <span class="kpi-value" id="kpi-ch1-score">0 / 7</span>
+      <span class="kpi-sub">直進・反射・屈折・凸レンズ</span>
+    </div>
+    <div class="inset-kpi inset-kpi--ch2">
+      <span class="kpi-label">第2章 音の世界（7問）</span>
+      <span class="kpi-value" id="kpi-ch2-score">0 / 7</span>
+      <span class="kpi-sub">波・340m/s計算・波形・モノコード</span>
+    </div>
+  </section>
+
+  <!-- Toolbar -->
+  <section class="toolbar" aria-label="単元フィルターと操作">
+    <div class="filter-group" role="group" aria-label="出題範囲フィルター">
+      <button type="button" class="btn btn--active" id="filter-all" onclick="setFilter('all')">すべて (14問)</button>
+      <button type="button" class="btn btn--secondary" id="filter-ch1" onclick="setFilter('ch1')">第1章 光の世界 (7問)</button>
+      <button type="button" class="btn btn--secondary" id="filter-ch2" onclick="setFilter('ch2')">第2章 音の世界 (7問)</button>
+      <button type="button" class="btn btn--secondary" id="filter-review" onclick="setFilter('review')">未解答・要復習のみ</button>
+    </div>
+    <div class="filter-group">
+      <button type="button" class="btn btn--secondary" id="btn-reset" onclick="handleResetClick(this)">解答記録をリセット</button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="workspace-layout">
+    <div>
+      <!-- Question Number Strip -->
+      <nav class="q-nav-panel" aria-label="問題番号ナビゲーション">
+        <div class="q-nav-label">
+          <span>問題番号を選択（色分け：緑＝正解／赤＝不正解／紺＝表示中）</span>
+          <span id="filter-count-label">14問を表示中</span>
+        </div>
+        <div class="q-nav-grid" id="q-nav-grid"></div>
+      </nav>
+
+      <!-- Active Question Render Area -->
+      <article class="question-card" id="question-mount" aria-live="polite"></article>
+    </div>
+
+    <!-- Side Reference Panel -->
+    <aside class="sidebar-panel" aria-label="要点・公式リファレンス">
+      <section class="ref-section">
+        <h2 class="ref-title">第1章「光の世界」重要公式と鉄則</h2>
+        <table class="summary-table">
+          <tbody>
+            <tr>
+              <th>光の反射の法則</th>
+              <td>入射角 ＝ 反射角<br>（鏡の面に<strong>垂直な線＝法線</strong>との角）</td>
+            </tr>
+            <tr>
+              <th>全身を映す鏡</th>
+              <td>身長の <strong>1/2（半分）</strong> の長さでOK</td>
+            </tr>
+            <tr>
+              <th>空気 → ガラス/水</th>
+              <td>入射角 <strong>＞</strong> 屈折角（法線に近づく）</td>
+            </tr>
+            <tr>
+              <th>ガラス/水 → 空気</th>
+              <td>入射角 <strong>＜</strong> 屈折角／一定角以上で<strong>全反射</strong></td>
+            </tr>
+            <tr>
+              <th>凸レンズの実像</th>
+              <td>焦点の外側：スクリーンに<strong>上下左右逆</strong>の像</td>
+            </tr>
+            <tr>
+              <th>同じ大きさの実像</th>
+              <td>物体と像の距離 ＝ <strong>焦点距離 × 2</strong></td>
+            </tr>
+            <tr>
+              <th>凸レンズの虚像</th>
+              <td>焦点の内側：レンズをのぞくと<strong>正立・拡大</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ref-section">
+        <h2 class="ref-title">第2章「音の世界」重要公式と鉄則</h2>
+        <table class="summary-table">
+          <tbody>
+            <tr>
+              <th>音の伝わる速さ</th>
+              <td>空気中：約 <strong>340 m/s</strong><br>水中：約 1500 m/s<br>速い順：<strong>固体 ＞ 液体 ＞ 気体</strong></td>
+            </tr>
+            <tr>
+              <th>真空中の音</th>
+              <td>伝える物質がないため<strong>伝わらない</strong></td>
+            </tr>
+            <tr>
+              <th>やまびこ計算</th>
+              <td>返ってくる時間は<strong>往復</strong>！片道は <strong>÷ 2</strong></td>
+            </tr>
+            <tr>
+              <th>音の大きさ</th>
+              <td><strong>振幅</strong>が大きいほど大きい音</td>
+            </tr>
+            <tr>
+              <th>音の高さ</th>
+              <td><strong>振動数（Hz）</strong>が多いほど高い音</td>
+            </tr>
+            <tr>
+              <th>振動数の式</th>
+              <td>振動数(Hz) ＝ 振動回数 ÷ 時間(秒)<br>または 1 ÷ 1回の振動時間(秒)</td>
+            </tr>
+            <tr>
+              <th>高い音になる弦</th>
+              <td>弦を <strong>短く・細く・強く張る</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="inset-panel">
+        <h2 class="panel-heading">学習のコツ</h2>
+        <p style="margin:0; font-size:0.9rem;">
+          作図や波形問題では「どこが法線か」「1回の振動（山1つ＋谷1つ）が何目盛りか」をまず図に書き込んで確認するのがミスを防ぐ最大の近道です。
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="workbook-footer">
+    <p style="margin:0;">
+      典拠：中学校学習指導要領（平成29年告示）解説 理科編・第1学年「身のまわりの現象（光の世界・音の世界）」および単元評価規準・標準問題構成に基づく学習演習データ。
+    </p>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ============================================================
+// DATA MODEL: 14 Comprehensive Questions (Ch1: 7, Ch2: 7)
+// ============================================================
+const QUESTIONS = [
+  // ---------- CHAPTER 1: LIGHT ----------
+  {
+    id: `q1`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第1節 物の見え方・光の直進`,
+    title: `問題1：光源・光の直進と乱反射`,
+    stem: `私たちが身のまわりの物体を見ることができるしくみと、空気中を進む光の観察方法について答えましょう。`,
+    diagramType: `light_visibility`,
+    subQuestions: [
+      {
+        id: `q1_a`,
+        type: `choice`,
+        prompt: `(1) 太陽や蛍光灯のように自ら光を出すものを「光源」という。次のうち、光源ではない（光が反射して見えている）ものはどれか。`,
+        options: [
+          `ア 燃えているろうそくの炎`,
+          `イ 夜空に明るく光る月`,
+          `ウ 打ち上げられた花火`,
+          `エ 豆電球のフィラメント`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q1_b`,
+        type: `choice`,
+        prompt: `(2) 暗い部屋で懐中電灯をつけても、空気中を進む光の道筋そのものは見えにくい。光の道筋をはっきり観察するための適切な工夫はどれか。`,
+        options: [
+          `ア 懐中電灯の電球を大きいものに交換する`,
+          `イ 光の通り道に線香のけむりをまく`,
+          `ウ 部屋の電灯をすべて明るくつける`,
+          `エ 壁に白い画用紙を貼る`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q1_c`,
+        type: `essay`,
+        prompt: `(3) 【思考・記述】電灯がついた部屋で、光を出していない「机の上の消しゴム」がどの方向からも見える理由を、「電灯」「反射」「乱反射」の語句を使って説明しなさい。`,
+        keywords: [`電灯`, `反射`, `乱反射`],
+        sampleAnswer: `電灯から出た光が、表面に細かい凹凸のある消しゴムにあたっていろいろな方向に反射（乱反射）し、その光が目に入るため。`,
+        rubric: `①光源（電灯）からの光であること、②消しゴムの表面で乱反射すること、③反射した光が目に入ること、の3点が書けていれば正解です。`
+      }
+    ],
+    steps: [
+      `自ら光を出す物体を「光源」といいます。月や机、消しゴムなどは太陽や電灯の光を反射して見えているため光源ではありません。`,
+      `透明な空気の中を進む光は、途中に光を反射する粒がないと目に入りません。空気中なら「線香のけむり」、水中なら「少量の牛乳（や入浴剤）」を混ぜると、小さな粒に光が反射して直進する道筋が観察できます。`,
+      `消しゴムのように表面がでこぼこしている物体では、光がさまざまな方向に反射します。これを「乱反射」といい、どの位置から見ても物体を見ることができます。`
+    ],
+    pitfall: `「月」や「鏡に映った太陽」を光源と勘違いするミスが頻発します。月は太陽の光を反射して見えているだけです。また、乱反射でも「個々の小さな面では入射角＝反射角の法則が成り立っている」点も押さえましょう。`
+  },
+
+  {
+    id: `q2`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第2節 光の反射・全身を映す鏡`,
+    title: `問題2：光の反射の法則と全身が映る鏡の長さ`,
+    stem: `鏡に光が当たるときの角度の決まりと、鏡に自分の姿を映すときの見え方を調べましょう。`,
+    diagramType: `mirror_law`,
+    subQuestions: [
+      {
+        id: `q2_a`,
+        type: `choice`,
+        prompt: `(1) 右上の図1において、「入射角」と「反射角」を正しく表している組み合わせはどれか。`,
+        options: [
+          `ア 入射角：a ／ 反射角：d`,
+          `イ 入射角：b ／ 反射角：c`,
+          `ウ 入射角：a ／ 反射角：c`,
+          `エ 入射角：b ／ 反射角：d`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q2_b`,
+        type: `number`,
+        prompt: `(2) 身長 160 cm の人が、壁に垂直に取り付けられた鏡の前に立って自分の全身（頭のてっぺんから足の先まで）を映したい。必要な鏡の最小の長さは何 cm か。`,
+        answer: 80,
+        tolerance: 0,
+        unit: `cm`,
+        hint: `数字のみを入力（例：80）`
+      }
+    ],
+    steps: [
+      `光の反射では、光が鏡に当たった点から鏡の面に「垂直に引いた線（法線）」を基準にします。入射光と法線のなす角 b が「入射角」、反射光と法線のなす角 c が「反射角」であり、つねに「入射角＝反射角」が成り立ちます（光の反射の法則）。`,
+      `図2のように、頭のてっぺんから出た光が目に届く反射点（目と頭頂の中点）から、足の先から出た光が目に届く反射点（目と足先の中点）までが鏡に映る範囲です。`,
+      `したがって、全身を映すのに必要な鏡の最小の長さは、つねに身長の半分（160 ÷ 2 ＝ 80 cm）になります。しかも、鏡から人が離れても近づいても必要な長さは変わりません。`
+    ],
+    pitfall: `【最大のひっかけ】入射角・反射角を「鏡の面との角度（図の a や d）」と答えてしまう誤答が非常に多いです！必ず「鏡に垂直な線（法線）との角度」を測ってください。また、「鏡から遠ざかると全身が映るようになる」というのもよくある誤解です（映る範囲は距離によらず一定です）。`
+  },
+
+  {
+    id: `q3`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第2節 鏡の作図（グリッド演習）`,
+    title: `問題3：【グリッド作図】鏡で反射して目に届く光の道筋`,
+    stem: `下の方眼（1目盛り＝1 cm）で、直線 y＝4 の位置に鏡が置かれています。物体 X (2, 2) から出た光が鏡で反射して、観測者の目 Y (8, 3) に届くとき、光が鏡に当たる点 P は A〜G のどれか。グリッド上の点を直接クリックして作図しよう！`,
+    diagramType: `mirror_grid_interactive`,
+    subQuestions: [
+      {
+        id: `q3_a`,
+        type: `grid_point`,
+        prompt: `(1) グリッド上の鏡の面（A〜G）から、光が反射する正しい点 P をクリックしなさい。`,
+        correctPoint: `E`,
+        choices: [`A`, `B`, `C`, `D`, `E`, `F`, `G`]
+      },
+      {
+        id: `q3_b`,
+        type: `choice`,
+        prompt: `(2) このとき、観測者 Y から見て物体 X の「像」があるように見える位置（鏡に対して X と対称な点 X'）の座標はどこか。`,
+        options: [
+          `ア (2, 4)`,
+          `イ (2, 6)`,
+          `ウ (6, 4)`,
+          `エ (8, 5)`
+        ],
+        correctIndex: 1
+      }
+    ],
+    steps: [
+      `まず、鏡の直線（y＝4）に対して、物体 X (2, 2) と線対称な位置に「像 X'」をとります。X から鏡までの距離は 2 マスなので、鏡の奥に 2 マス進んだ点 (2, 6) が像 X' です。`,
+      `観測者の目 Y (8, 3) には、光が像 X' (2, 6) からまっすぐ進んできたように見えます。そこで、像 X' (2, 6) と目 Y (8, 3) を定規でまっすぐ結びます。`,
+      `直線 X'Y は右に 6 マス進むと上に 3 マス（2:1の傾き）進むので、鏡の線（y＝4）と交わる点は x＝6 の位置、すなわち点 E (6, 4) になります。実際の光の道筋は X → E → Y です。`
+    ],
+    pitfall: `適当に「X と Y の真ん中の x＝5（点 D）」を選んでしまうのが典型的なひっかけです！X と Y は鏡からの距離が異なる（2マスと1マス）ため、真ん中では入射角＝反射角になりません。必ず「対称な像 X' をとってから Y と結ぶ」手順で求めましょう。`
+  },
+
+  {
+    id: `q4`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第3節 光の屈折・全反射・光ファイバー`,
+    title: `問題4：光の屈折と全反射（水中の硬貨・光ファイバー）`,
+    stem: `光が異なる透明な物質（空気・水・ガラス）の境界面を進むときの曲がり方と、全反射のしくみを確かめましょう。`,
+    diagramType: `refraction_tir`,
+    subQuestions: [
+      {
+        id: `q4_a`,
+        type: `choice`,
+        prompt: `(1) 図のように、光が「水中（またはガラス）から空気中」へ斜めに出るとき、入射角と屈折角の大小関係はどうなるか。`,
+        options: [
+          `ア 入射角 ＝ 屈折角`,
+          `イ 入射角 ＞ 屈折角（法線に近づく）`,
+          `ウ 入射角 ＜ 屈折角（法線から遠ざかる）`,
+          `エ 境界面で必ず垂直に曲がる`
+        ],
+        correctIndex: 2
+      },
+      {
+        id: `q4_b`,
+        type: `choice`,
+        prompt: `(2) 水中から空気中へ進む光の入射角を大きくしていくと、ある角度を超えたところで光が空気中へ出なくなり、境界面ですべて反射する。この現象と、それを利用した通信ケーブルの組み合わせはどれか。`,
+        options: [
+          `ア 全反射 ／ 光ファイバー`,
+          `イ 乱反射 ／ 光ファイバー`,
+          `ウ 全反射 ／ プリズム分光器`,
+          `エ 屈折の法則 ／ 凸レンズ`
+        ],
+        correctIndex: 0
+      },
+      {
+        id: `q4_c`,
+        type: `choice`,
+        prompt: `(3) 空の茶わんの底に10円硬貨を置き、ふちにかかって硬貨が見えない位置に目を固定して水を注ぐと、硬貨が浮き上がって見えるようになる。なぜか。`,
+        options: [
+          `ア 水の浮力で10円硬貨が実際に浮き上がったから`,
+          `イ 硬貨からの光が水面で屈折して目に届き、光の延長線上に硬貨があるように見えるから`,
+          `ウ 水が凸レンズの働きをして硬貨を裏返したから`,
+          `エ 水面で光が全反射して硬貨を下から照らしたから`
+        ],
+        correctIndex: 1
+      }
+    ],
+    steps: [
+      `光の屈折のルールは1つだけ覚えれば迷いません。「空気側の角度がいつでも大きい（ガラス・水側の角度が小さい）」です。したがって、水・ガラス → 空気では「入射角 ＜ 屈折角」になります。`,
+      `水・ガラス → 空気では屈折角の方が大きいため、入射角を大きくすると先に屈折角が 90° に達し、それ以上大きい入射角では光が外に出られずすべて反射します。これが「全反射」です。`,
+      `光ファイバーは、細いガラス繊維の内部で全反射をくり返すことで、曲げても光を減衰させずに遠くまで高速に伝えます。`
+    ],
+    pitfall: `「空気 → ガラス」と「ガラス → 空気」で大小関係が逆転するため暗記が混乱しやすい単元です。「空気の中はスカスカだから角度が広い（大きい）」とイメージすれば一発で見分けられます！また、全反射は「空気 → 水・ガラス」の向きでは絶対に起こらないことも重要ポイントです。`
+  },
+
+  {
+    id: `q5`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第4節 凸レンズの作図（グリッド演習）`,
+    title: `問題5：【グリッド作図】凸レンズを通る光と実像の位置`,
+    stem: `下の方眼（1目盛り＝5 cm）で、x＝0 に凸レンズ、x＝−2 と x＝＋2 に焦点 F1, F2（焦点距離 10 cm）があります。高さ 2 マスの物体を x＝−6（レンズから 30 cm）に置いたとき、できる実像の先端（矢印の頭）はどこか。グリッドをクリックして作図しよう！`,
+    diagramType: `lens_grid_interactive`,
+    subQuestions: [
+      {
+        id: `q5_a`,
+        type: `grid_point`,
+        prompt: `(1) グリッド右側の候補点（P1〜P4）から、実像の先端ができる正しい位置をクリックしなさい。`,
+        correctPoint: `P2`,
+        choices: [`P1`, `P2`, `P3`, `P4`]
+      },
+      {
+        id: `q5_b`,
+        type: `choice`,
+        prompt: `(2) このときスクリーンに映る像の特徴として正しいものはどれか。`,
+        options: [
+          `ア 物体より小さい、上下左右が同じ向きの実像`,
+          `イ 物体より小さい、上下左右が逆向きの実像`,
+          `ウ 物体と同じ大きさの、上下左右が逆向きの実像`,
+          `エ 物体より大きい、上下左右が逆向きの実像`
+        ],
+        correctIndex: 1
+      }
+    ],
+    steps: [
+      `作図に使う代表的な光線は3本（うち2本が交われば位置が決まる）です。① 光軸に平行な光（−6, 2 → 0, 2）は、凸レンズを通ったあと右側の焦点 F2（＋2, 0）を通るように進みます。`,
+      `② 凸レンズの中心（0, 0）を通る光（−6, 2 → 0, 0）は、そのまままっすぐ直進します。`,
+      `①の直線と②の直線が交わる点を求めると、x＝＋3、y＝−1 の点 P2（レンズから 15 cm、下向き1マス）になります。物体が焦点距離の2倍（20 cm）より遠くにあるため、実像は「物体より小さく、上下左右が逆向き」になります。`
+    ],
+    pitfall: `①「光軸に平行→焦点 F2 を通る」、②「中心→直進」の2本を正確に定規で引けば交点は必ず決まります。像の向きを「上下だけ逆」と選ぶひっかけに注意！レンズは立体的に対称なので、実像は「上下も左右も逆（180°回転）」になります。`
+  },
+
+  {
+    id: `q6`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第4節 凸レンズの実験と像の変化`,
+    title: `問題6：凸レンズの焦点距離・物体の移動・レンズをおおった変化`,
+    stem: `光学台にろうそく、凸レンズ、スクリーンを並べて実験したところ、ろうそくとレンズの距離が 20 cm、レンズとスクリーンの距離も 20 cm のとき、スクリーンにろうそくの実物と同じ大きさの像がはっきり映った。`,
+    diagramType: `lens_bench`,
+    subQuestions: [
+      {
+        id: `q6_a`,
+        type: `number`,
+        prompt: `(1) この凸レンズの焦点距離は何 cm か。`,
+        answer: 10,
+        tolerance: 0,
+        unit: `cm`,
+        hint: `実物と同じ大きさの像ができた距離に注目`
+      },
+      {
+        id: `q6_b`,
+        type: `choice`,
+        prompt: `(2) (1)の状態から、ろうそくを凸レンズから遠ざけて 30 cm の位置に動かした。スクリーンにはっきりした像を映すにはスクリーンをどう動かせばよいか。また像の大きさはどうなるか。`,
+        options: [
+          `ア スクリーンをレンズに近づける ／ 像は小さくなる`,
+          `イ スクリーンをレンズに近づける ／ 像は大きくなる`,
+          `ウ スクリーンをレンズから遠ざける ／ 像は小さくなる`,
+          `エ スクリーンをレンズから遠ざける ／ 像は大きくなる`
+        ],
+        correctIndex: 0
+      },
+      {
+        id: `q6_c`,
+        type: `choice`,
+        prompt: `(3) スクリーンに像がはっきり映っている状態で、凸レンズの上半分を黒い厚紙でおおって光をさえぎった。像はどう変化するか。`,
+        options: [
+          `ア 像の上半分が消える`,
+          `イ 像の下半分が消える`,
+          `ウ 像の形や大きさは変わらず、全体の明るさだけが暗くなる`,
+          `エ スクリーンに像がまったく映らなくなる`
+        ],
+        correctIndex: 2
+      }
+    ],
+    steps: [
+      `実物と同じ大きさの実像ができるのは、「ろうそくとレンズの距離 ＝ レンズとスクリーンの距離 ＝ 焦点距離の2倍」のときです。20 cm ÷ 2 ＝ 10 cm が焦点距離です。`,
+      `物体が焦点より外側にあるとき、「物体が遠ざかる → 像はレンズに近づき、小さくなる」「物体が近づく → 像はレンズから遠ざかり、大きくなる」という規則性があります。`,
+      `ろうそくの先端から出た光は、レンズの全面（上半分も下半分も）を通ってスクリーンの1点に集まります。上半分を隠しても、下半分を通った光がすべて同じ位置に像を結ぶため、形や大きさは変わらず「光の量だけが減って暗く」なります。`
+    ],
+    pitfall: `【定番の2大ひっかけ】①同じ大きさの像ができた「20 cm」をそのまま焦点距離と答えてしまうミス（正解は半分の 10 cm！）。②レンズの上半分を隠すと「像の上半分（または下半分）が消える」と答えてしまうミス。像の一部が欠けるのではなく「暗くなる」のが正解です！`
+  },
+
+  {
+    id: `q7`,
+    chapter: `ch1`,
+    chapterLabel: `第1章 光の世界`,
+    topic: `第4節 実像と虚像の見分け方`,
+    title: `問題7：実像と虚像の条件・虫眼鏡のしくみ`,
+    stem: `凸レンズによる「実像」と「虚像」の違いを整理し、物体を焦点の内側に置いたときの現象を説明しましょう。`,
+    diagramType: `real_vs_virtual`,
+    subQuestions: [
+      {
+        id: `q7_a`,
+        type: `choice`,
+        prompt: `(1) 虫眼鏡（凸レンズ）を新聞の文字に近づけてのぞきこんだところ、文字が大きく正立して見えた。このとき見えている像と、新聞（物体）の位置の組み合わせはどれか。`,
+        options: [
+          `ア 実像 ／ 焦点より外側`,
+          `イ 実像 ／ 焦点より内側`,
+          `ウ 虚像 ／ 焦点より外側`,
+          `エ 虚像 ／ 焦点より内側`
+        ],
+        correctIndex: 3
+      },
+      {
+        id: `q7_b`,
+        type: `essay`,
+        prompt: `(2) 【思考・記述】物体を凸レンズの「焦点」の内側に置いたとき、スクリーンをどこに動かしても像が映らないのはなぜか。レンズを通った光の進み方に着目して説明しなさい。`,
+        keywords: [`集まら`, `広が`, `焦点`],
+        sampleAnswer: `物体を焦点の内側に置くと、凸レンズを通った光が広がってしまい1点に集まらないため、スクリーン上に実像ができないから。`,
+        rubric: `「凸レンズを通った光が1点に集まらない（広がってしまう）」という趣旨が書けていれば正解です。反対側からレンズをのぞくと、広がった光の延長線上に拡大された正立の虚像が見えます。`
+      }
+    ],
+    steps: [
+      `凸レンズでできる像は、物体の位置が「焦点より外側か内側か」でまったく変わります。`,
+      `焦点より外側（距離 ＞ f）：光が実際に1点に集まり、スクリーンに映る「実像」（上下左右が逆）。カメラや映画館のプロジェクターはこの利用です。`,
+      `焦点より内側（距離 ＜ f）：レンズを通った光が広がって交わらないためスクリーンには映りません。反対側からレンズをのぞきこむと、元の物体と同じ向き（正立）で拡大された「虚像」が見えます。虫眼鏡やルーペはこの利用です。`
+    ],
+    pitfall: `「ちょうど焦点の上（距離 ＝ f）」に物体を置いたときは、レンズを通った光が平行になるため、実像も虚像もできなくなります。また、虚像の向きは「上下左右すべて元の物体と同じ向き」になる点も実像（逆向き）と対比して覚えましょう。`
+  },
+
+  // ---------- CHAPTER 2: SOUND ----------
+  {
+    id: `q8`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第1節 音の発生と伝わり方`,
+    title: `問題8：音源の振動・真空実験・音速の比較`,
+    stem: `音が発生するしくみと、音がさまざまな物質中を伝わる性質について実験をもとに答えましょう。`,
+    diagramType: `sound_medium_vacuum`,
+    subQuestions: [
+      {
+        id: `q8_a`,
+        type: `choice`,
+        prompt: `(1) 密閉できるガラス容器の中に鳴っている電子ブザーと吹き流しを入れ、真空ポンプで空気をぬいていく実験を行った。容器内の空気がなくなる（真空になる）とどうなるか。`,
+        options: [
+          `ア ブザーの音は大きく聞こえるようになり、吹き流しは激しくゆれる`,
+          `イ ブザーの音は聞こえなくなり、吹き流しも動かなくなる`,
+          `ウ ブザーの音は聞こえなくなるが、吹き流しは動き続ける`,
+          `エ 音の高さだけが高くなって聞こえる`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q8_b`,
+        type: `choice`,
+        prompt: `(2) 同じ種類のおんさ A と B を向かい合わせに置き、A をたたいて鳴らしたあと、A を手でおさえて振動を止めた。このとき B はどうなるか。`,
+        options: [
+          `ア A と同時に B の音も止まる`,
+          `イ B は共鳴して振動を続け、音が鳴り続ける`,
+          `ウ B は最初から鳴らない`,
+          `エ B の音は A より1オクターブ高くなる`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q8_c`,
+        type: `choice`,
+        prompt: `(3) 音が伝わる速さを「空気（気体）」「水（液体）」「鉄（固体）」で比べたとき、速い順に並べたものはどれか。`,
+        options: [
+          `ア 空気 ＞ 水 ＞ 鉄`,
+          `イ 水 ＞ 鉄 ＞ 空気`,
+          `ウ 鉄 ＞ 水 ＞ 空気`,
+          `エ どの物質でもすべて約 340 m/s で同じ`
+        ],
+        correctIndex: 2
+      }
+    ],
+    steps: [
+      `たいこやおんさなど、振動して音を出す物体を「音源（発音体）」といいます。音源の振動がまわりの空気に「濃いところと薄いところ（疎密）」をつくり、「波」として四方八方に伝わります。`,
+      `真空容器から空気をぬくと、振動を伝える空気（物質）がなくなるため、ブザーは振動していても音は聞こえなくなります（真空中では音は伝わらない）。`,
+      `音は気体だけでなく液体・固体の中でも伝わります。粒どうしが密につまっている物質ほど振動が素早く伝わるため、速さは「固体（鉄 約6000 m/s）＞ 液体（水 約1500 m/s）＞ 気体（空気 約340 m/s）」の順になります。`
+    ],
+    pitfall: `「光」と「音」の真空中での振る舞いを混同しないように！太陽の光は宇宙空間（真空）を通って地球に届きますが、音は伝える物質がない真空中では伝わりません。おんさ A と B の間に板を入れると、空気の振動がさえぎられて B の音は小さくなります。`
+  },
+
+  {
+    id: `q9`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第1節 音の速さ 340 m/s 計算`,
+    title: `問題9：音の速さ（340 m/s）を使った距離・時間計算`,
+    stem: `空気中を音が伝わる速さを 340 m/s（秒速 340 m）として、次の3つの計算問題に挑戦しましょう。光の速さ（秒速約 30万 km）は非常に速いため、光が届く時間は 0 秒として考えます。`,
+    diagramType: `sound_speed_calc`,
+    subQuestions: [
+      {
+        id: `q9_a`,
+        type: `number`,
+        prompt: `(1) 花火が打ち上がって光が見えてから 5 秒後に音が聞こえた。観測地点から花火が上がった場所までの距離は何 m か。`,
+        answer: 1700,
+        tolerance: 0,
+        unit: `m`,
+        hint: `速さ × 時間`
+      },
+      {
+        id: `q9_b`,
+        type: `number`,
+        prompt: `(2) 切り立ったがけに向かって「ヤッホー」と叫んだところ、4 秒後にやまびこ（反射音）が返ってきた。自分がいる位置からがけまでの距離は何 m か。`,
+        answer: 680,
+        tolerance: 0,
+        unit: `m`,
+        hint: `音が「往復」したことに注意！`
+      },
+      {
+        id: `q9_c`,
+        type: `number`,
+        prompt: `(3) 100 m 走のタイムをゴール地点で計測したとき、計測係がピストルの「煙」ではなく「音」を聞いてストップウォッチを押し始め、記録が 12.2 秒となった。スターターと計測係の距離が 102 m のとき、正確なタイムは何秒か（小数第1位まで）。`,
+        answer: 12.5,
+        tolerance: 0.01,
+        unit: `秒`,
+        hint: `音が 102 m 届くのに何秒遅れたか計算して補正する`
+      }
+    ],
+    steps: [
+      `(1) 花火の光はほぼ 0 秒で届くので、音は 5 秒かけてまっすぐ進んでいます。距離 ＝ 340 m/s × 5 s ＝ 1700 m。`,
+      `(2) やまびこは「自分 → がけ → 自分」と音が往復して 4 秒かかっています。つまり片道にかかった時間は 4 ÷ 2 ＝ 2 秒です。がけまでの距離 ＝ 340 m/s × 2 s ＝ 680 m。`,
+      `(3) スタートの音が 102 m 離れたゴールに届くまで 102 ÷ 340 ＝ 0.3 秒かかります。計測係は本来のスタートより 0.3 秒遅れて時計を押し始めたため、測ったタイム 12.2 秒は実際より 0.3 秒短く出ています。正確なタイム ＝ 12.2 ＋ 0.3 ＝ 12.5 秒です。`
+    ],
+    pitfall: `【超頻出の2大ひっかけ】① やまびこや海底（水中 1500 m/s）の反射問題で「往復時間（4秒）」をそのまま掛けて 1360 m と答えてしまうミス！必ず「片道は ÷2」を忘れないこと。② ピストル音を聞いて測ったタイムは「押し遅れ＝短く測れてしまう」ため、遅れた時間 0.3 秒を「引く」のではなく「足す」のが正解です。`
+  },
+
+  {
+    id: `q10`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第2節 振幅と振動数（Hz）`,
+    title: `問題10：音の大きさ（振幅）と高さ（振動数 Hz）`,
+    stem: `音源が振動する「振れ幅」と「1秒間に振動する回数」が、音の大きさ・高さとどう関係するか確認しましょう。`,
+    diagramType: `amplitude_frequency_intro`,
+    subQuestions: [
+      {
+        id: `q10_a`,
+        type: `choice`,
+        prompt: `(1) 音の「大きさ」と「高さ」を決める要素と単位の組み合わせとして正しいものはどれか。`,
+        options: [
+          `ア 音の大きさ：振動数（Hz） ／ 音の高さ：振幅`,
+          `イ 音の大きさ：振幅 ／ 音の高さ：振動数（Hz）`,
+          `ウ 音の大きさ：音の速さ（m/s） ／ 音の高さ：振幅`,
+          `エ 音の大きさ：振幅 ／ 音の高さ：音の速さ（m/s）`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q10_b`,
+        type: `number`,
+        prompt: `(2) ある音源が 0.2 秒間に 35 回振動している。この音の振動数は何 Hz（ヘルツ）か。`,
+        answer: 175,
+        tolerance: 0,
+        unit: `Hz`,
+        hint: `1秒あたり（1 ÷ 0.2 ＝ 5倍）の振動回数を求める`
+      },
+      {
+        id: `q10_c`,
+        type: `choice`,
+        prompt: `(3) 次の4つの音 ア〜エ のうち、最も「高い」音はどれか。`,
+        options: [
+          `ア 振動数が 200 Hz の音`,
+          `イ 1秒間に 150 回振動する音`,
+          `ウ 0.2秒間に 35 回振動する音`,
+          `エ 1分間に 10800 回振動する音`
+        ],
+        correctIndex: 0
+      }
+    ],
+    steps: [
+      `音の大きさは振動の振れ幅「振幅」で決まります（振幅が大きい＝大きい音）。音の高さは1秒間に振動する回数「振動数」で決まり、単位はヘルツ（Hz）です（振動数が多い＝高い音）。`,
+      `(2) 振動数(Hz) ＝ 振動回数 ÷ 時間(秒) で計算します。35 回 ÷ 0.2 秒 ＝ 175 Hz です。`,
+      `(3) すべて「1秒あたり（Hz）」にそろえて比較します。ア：200 Hz、イ：150 Hz、ウ：35 ÷ 0.2 ＝ 175 Hz、エ：1分間＝60秒なので 10800 ÷ 60 ＝ 180 Hz。よって最も振動数が多い ア（200 Hz）が最も高い音です。`
+    ],
+    pitfall: `「振幅＝大きさ」「振動数＝高さ」が逆になりやすいので、「高さ＝かいすう（回数＝振動数）」のように結びつけて覚えると確実です。また、1分間の振動回数が与えられたときは必ず「60秒」で割って1秒あたりに直しましょう。`
+  },
+
+  {
+    id: `q11`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第2節 オシロスコープ波形の読み取り`,
+    title: `問題11：【波形読取】オシロスコープの波形と振動数`,
+    stem: `下図は、4種類の音 A〜D をオシロスコープで同じ設定（横軸：1目盛り＝0.5 ms ＝ 0.0005 秒、縦軸：同じ大きさの目盛り）で記録した波形です。波形を読み取って答えましょう。`,
+    diagramType: `oscilloscope_quiz`,
+    subQuestions: [
+      {
+        id: `q11_a`,
+        type: `choice`,
+        prompt: `(1) A〜D のうち、「最も大きい音」と「最も高い音」の正しい組み合わせはどれか。`,
+        options: [
+          `ア 最も大きい音：B ／ 最も高い音：C`,
+          `イ 最も大きい音：C ／ 最も高い音：B`,
+          `ウ 最も大きい音：B ／ 最も高い音：D`,
+          `エ 最も大きい音：A ／ 最も高い音：C`
+        ],
+        correctIndex: 0
+      },
+      {
+        id: `q11_b`,
+        type: `choice`,
+        prompt: `(2) A と「音の大きさが同じ」で、「音の高さだけが高い」音はどれか。`,
+        options: [
+          `ア B`,
+          `イ C`,
+          `ウ D`,
+          `エ あてはまるものはない`
+        ],
+        correctIndex: 1
+      },
+      {
+        id: `q11_c`,
+        type: `number`,
+        prompt: `(3) 横幅（8目盛り＝0.004秒）の中に波形 C はちょうど 4 回振動している（1回の振動が 2 目盛り＝0.001秒）。波形 C の振動数は何 Hz か。`,
+        answer: 1000,
+        tolerance: 0,
+        unit: `Hz`,
+        hint: `振動数 ＝ 振動回数 ÷ 時間(秒) ＝ 4 ÷ 0.004`
+      }
+    ],
+    steps: [
+      `波形から「音の大きさ（振幅）」を見るときは、中心の横軸から山のてっぺん（または谷の底）までの高さを見ます。A・C は 1.5目盛り、B は 2.5目盛り、D は 1.0目盛りなので、最も大きい音は B、A と大きさが同じなのは C です。`,
+      `波形から「音の高さ（振動数）」を見るときは、同じ横幅の中に「山1つ＋谷1つ（1回の振動）」がいくつ入っているかを数えます。横8目盛りの中に、A：2回、B：2回、C：4回、D：1回なので、波の間隔が最も細かい C が最も高い音です。`,
+      `(3) 波形 C は 0.004 秒間に 4 回振動（1回あたり 0.001 秒）しています。振動数 ＝ 4 ÷ 0.004 ＝ 1000 Hz（または 1 ÷ 0.001 ＝ 1000 Hz）となります。`
+    ],
+    pitfall: `【波形読み取りの2大ミス】①「振幅」を山から谷までの全高（2倍の長さ）と読み間違えること。必ず「中心線から山までの半分の高さ」が振幅です！② 1回の振動を「山だけ（半波長）」で数えてしまい、振動数を2倍にしてしまうミス。「上がって、下がって、元の高さに戻る」までが1回の振動です。`
+  },
+
+  {
+    id: `q12`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第2節 モノコードと条件制御`,
+    title: `問題12：モノコードの弦の条件と音の変化（対照実験）`,
+    stem: `モノコードを使って、弦の太さ・長さ・張る強さ（おもりの重さ）・はじく強さを変えたときの音の変化を調べました。下の表 ア〜オ を見て答えましょう。`,
+    diagramType: `monochord_table`,
+    subQuestions: [
+      {
+        id: `q12_a`,
+        type: `choice`,
+        prompt: `(1) 表のア〜オの弦を同じ強さではじいたとき、最も「高い」音が出るのはどれか。`,
+        options: [
+          `ア`,
+          `イ`,
+          `ウ`,
+          `エ`,
+          `オ`
+        ],
+        correctIndex: 0
+      },
+      {
+        id: `q12_b`,
+        type: `choice`,
+        prompt: `(2) 「弦の長さ」によって音の高さがどう変わるかを調べるには、表のどの2つを比べればよいか（条件制御）。`,
+        options: [
+          `ア ア と エ`,
+          `イ イ と エ`,
+          `ウ ウ と エ`,
+          `エ エ と オ`
+        ],
+        correctIndex: 2
+      },
+      {
+        id: `q12_c`,
+        type: `choice`,
+        prompt: `(3) エの弦を使って、1回目より「弦を張る強さを強く」し、さらに「弱くはじいた」とき、オシロスコープの波形はどう変化するか。`,
+        options: [
+          `ア 山の数が多くなり（幅がせまく）、山の高さ（振幅）は高くなる`,
+          `イ 山の数が多くなり（幅がせまく）、山の高さ（振幅）は低くなる`,
+          `ウ 山の数が少なくなり（幅がひろく）、山の高さ（振幅）は低くなる`,
+          `エ 山の数が少なくなり（幅がひろく）、山の高さ（振幅）は高くなる`
+        ],
+        correctIndex: 1
+      }
+    ],
+    steps: [
+      `弦楽器やモノコードで高い音（振動数が多い音）を出す条件は3つです：「弦の長さを短くする」「弦を細くする」「弦を強く張る」。表では、ア（細い・20 cm・おもり1000 g）が3条件すべて高い音の向きなので最も高い音が出ます。`,
+      `ある1つの条件（弦の長さ）の違いだけを調べる「対照実験」では、調べたい「弦の長さ」だけを変え、それ以外の2条件（太さとおもりの重さ）を同じにそろえる必要があります。表で太さ「太い」・おもり「500 g」が共通で、長さだけが違うのは ウ（40 cm）と エ（60 cm）の組み合わせです。`,
+      `弦を強く張る → 音が高くなる（振動数増＝山の数が多い）。弱くはじく → 音が小さくなる（振幅小＝山の高さが低い）。したがって イ が正解です。`
+    ],
+    pitfall: `「どれとどれを比べるか（条件制御）」では、調べたい要素だけが違い、他がすべて同じ組を選びます（太さの違い＝エとオ、張る強さの違い＝イとエ）。また、弦を強くはじいても「音の高さ（振動数）」は変わらず、「音の大きさ（振幅）」だけが変わることも大切です！`
+  },
+
+  {
+    id: `q13`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第2節 いろいろな音源とドップラー効果`,
+    title: `問題13：試験管の「吹く」と「たたく」・救急車のサイレン`,
+    stem: `水の量が違う同じ試験管 A〜F を使って、「口を吹いたとき」と「棒でたたいたとき」の音の高さを調べました。また、動く音源の聞こえ方も確認しましょう。`,
+    diagramType: `test_tubes_doppler`,
+    subQuestions: [
+      {
+        id: `q13_a`,
+        type: `choice`,
+        prompt: `(1) 図の試験管 A〜F の「口を吹いたとき」に振動して音を出しているものと、最も高い音が出る試験管の組み合わせはどれか。`,
+        options: [
+          `ア 試験管内の空気 ／ 最も高い音：F`,
+          `イ 試験管内の空気 ／ 最も高い音：A`,
+          `ウ 試験管のガラスと水 ／ 最も高い音：F`,
+          `エ 試験管のガラスと水 ／ 最も高い音：A`
+        ],
+        correctIndex: 0
+      },
+      {
+        id: `q13_b`,
+        type: `choice`,
+        prompt: `(2) 今度は試験管を糸でつるし、同じ場所を「棒でたたいたとき」に最も高い音が出るのは A〜F のどれか。`,
+        options: [
+          `ア A`,
+          `イ C`,
+          `ウ E`,
+          `エ F`
+        ],
+        correctIndex: 0
+      },
+      {
+        id: `q13_c`,
+        type: `choice`,
+        prompt: `(3) サイレンを鳴らしながら救急車が自分に向かって「近づいてくるとき」、聞こえる音の振動数と高さはどうなるか（ドップラー効果）。`,
+        options: [
+          `ア 振動数が少なくなり、音は低く聞こえる`,
+          `イ 振動数が多くなり、音は高く聞こえる`,
+          `ウ 振動数は変わらず、音の大きさだけが大きくなる`,
+          `エ 音速が340 m/sより遅くなって低く聞こえる`
+        ],
+        correctIndex: 1
+      }
+    ],
+    steps: [
+      `試験管の「口を吹く」ときは、水面より上にある「試験管内の空気の柱」が振動して音が出ます。水がいちばん多い F は空気の部分が最も短いため、振動数が多くなり、最も高い音が出ます。`,
+      `逆に「棒でたたく」ときは、「試験管のガラスと入っている水」全体が振動します。水がいちばん少ない A は軽くて振動しやすいため振動数が多くなり、最も高い音が出ます（F は水が重くて振動数が少なく低い音）。`,
+      `救急車が近づいてくるときは、音の波が前方に押し縮められて波の間隔が短くなるため、1秒間に耳に届く波の回数（振動数）が多くなり、本来の音より高く聞こえます。遠ざかるときは低く聞こえます（ドップラー効果）。`
+    ],
+    pitfall: `【試験管の完全逆転ひっかけ】同じ試験管 A〜F でも、「口を吹く＝振動するのは中の空気（水が多い F が高い）」と「棒でたたく＝振動するのはガラスと水（水が少ない A が高い）」で高い音の順番がちょうど真逆になります！問題文が「吹いた」か「たたいた」かを必ず指差し確認しましょう。`
+  },
+
+  {
+    id: `q14`,
+    chapter: `ch2`,
+    chapterLabel: `第2章 音の世界`,
+    topic: `第1章・第2章 総合記述・思考力チェック`,
+    title: `問題14：【思考・記述総合】入試・定期テスト頻出の記述演習`,
+    stem: `定期テストや高校入試でそのまま問われる「理由説明」の記述問題です。自分の言葉で書いたあと、「解答とキーワードを判定」を押して採点ポイントを確認しましょう。`,
+    diagramType: `summary_compare`,
+    subQuestions: [
+      {
+        id: `q14_a`,
+        type: `essay`,
+        prompt: `(1) いなずまが光ってから、しばらくおくれて雷の音が聞こえる（または、遠くの花火が見えてから遅れて音が聞こえる）理由を「光の速さ」「音の速さ」を比べて説明しなさい。`,
+        keywords: [`光`, `音`, `速`],
+        sampleAnswer: `空気中を伝わる音の速さ（約340 m/s）は、光の速さ（秒速約30万 km）に比べてはるかにおそいため。`,
+        rubric: `「音の速さが光の速さより（はるかに）おそいから」という比較が明確に書けていれば正解です。`
+      },
+      {
+        id: `q14_b`,
+        type: `essay`,
+        prompt: `(2) 同じ種類のおんさ A と B を向かい合わせ、A と B の間に「板」を立てて A をたたいたとき、B の音が板を入れないときより小さくなる理由を説明しなさい。`,
+        keywords: [`板`, `空気`, `振動`],
+        sampleAnswer: `間に板があることで、おんさ A による空気の振動が B 側の空気に伝わりにくくなるため。`,
+        rubric: `「板によって」「空気の振動が」「B に伝わりにくくなる」の要素が入っていれば正解です。`
+      },
+      {
+        id: `q14_c`,
+        type: `essay`,
+        prompt: `(3) 第1章のまとめ：水深のわからないプールや池の底を斜め上から見ると、実際よりも浅く見えるのはなぜか。「光の屈折」のしくみを用いて説明しなさい。`,
+        keywords: [`屈折`, `延長`, `見かけ`],
+        sampleAnswer: `底から出た光が水面から空気中に出るときに屈折して目に届き、その曲がった光の延長線上の浅い位置に底があるように見えるから。`,
+        rubric: `「底からの光が水面で屈折すること」「目に入った光のまっすぐな延長線上に（見かけの位置が）見えること」が書けていれば正解です。`
+      }
+    ],
+    steps: [
+      `記述問題は「① 原因となる物理現象（光の反射・屈折／空気の振動・速さの差）」「② 結果としてどう目や耳に届くか」の2段階で書くと確実に得点できます。`,
+      `光と音の時間差：光は約 30万 km/s、音は約 340 m/s。比較対象を必ず両方書くのが鉄則です（「音が遅いから」だけだと減点される場合があります）。`,
+      `見かけの位置（鏡の像・水中の物体が浮き上がる現象）は、人間が「光はまっすぐ進んで目に届いた」と脳で錯覚して延長線上に像を見るためにおこります。`
+    ],
+    pitfall: `「音が遅いから」と片方だけ書いたり、「光が跳ね返るから（乱反射ではなく普通の反射、あるいは屈折との書き間違い）」のように用語が抜けると減点されます。設問で指定された語句や、「何から何へ／何と何を比べるか」を必ず文に含めましょう。`
+  }
+];
+
+// ============================================================
+// APPLICATION STATE (persisted via window.notebookAppApi)
+// ============================================================
+const DEFAULT_STATE = {
+  currentFilter: `all`,
+  currentQuestionId: `q1`,
+  // answers[subqId] = { value, checked, isCorrect, selfScored }
+  answers: {},
+  // interactive simulator state for Q5 & Q11
+  simLensDist: 6, // in grid units (1 unit = 5cm -> 30cm), f = 2 (10cm)
+  simAmp: 1.5,    // 0.5 .. 3.0
+  simFreq: 2      // cycles in 8 div: 1 .. 6
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+      const badge = document.getElementById(`save-status-badge`);
+      if (badge) badge.textContent = `学習記録：保存済み`;
+    }
+  } catch (err) {
+    // Non-fatal in preview
+  }
+}
+
+// ============================================================
+// HELPER FUNCTIONS
+// ============================================================
+function getFilteredQuestions() {
+  if (appState.currentFilter === `ch1`) {
+    return QUESTIONS.filter(q => q.chapter === `ch1`);
+  }
+  if (appState.currentFilter === `ch2`) {
+    return QUESTIONS.filter(q => q.chapter === `ch2`);
+  }
+  if (appState.currentFilter === `review`) {
+    return QUESTIONS.filter(q => getQuestionStatus(q) !== `correct`);
+  }
+  return QUESTIONS;
+}
+
+function getQuestionStatus(q) {
+  let allAnswered = true;
+  let anyChecked = false;
+  let allCorrect = true;
+  let anyWrong = false;
+
+  for (const sq of q.subQuestions) {
+    const rec = appState.answers[sq.id];
+    if (!rec || !rec.checked) {
+      allAnswered = false;
+      allCorrect = false;
+    } else {
+      anyChecked = true;
+      if (rec.isCorrect === true) {
+        // ok
+      } else {
+        allCorrect = false;
+        anyWrong = true;
+      }
+    }
+  }
+
+  if (allAnswered && allCorrect) return `correct`;
+  if (anyWrong) return `wrong`;
+  if (anyChecked) return `partial`;
+  return `unanswered`;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+// ============================================================
+// INTERACTION HANDLERS (hoisted function declarations)
+// ============================================================
+function setFilter(filterKey) {
+  appState.currentFilter = filterKey;
+  const list = getFilteredQuestions();
+  if (list.length > 0 && !list.some(q => q.id === appState.currentQuestionId)) {
+    appState.currentQuestionId = list[0].id;
+  }
+  updateFilterButtons();
+  renderAll();
+  saveState();
+}
+
+function updateFilterButtons() {
+  const keys = [`all`, `ch1`, `ch2`, `review`];
+  for (const k of keys) {
+    const btn = document.getElementById(`filter-${k}`);
+    if (!btn) continue;
+    if (appState.currentFilter === k) {
+      btn.className = `btn btn--active`;
+    } else {
+      btn.className = `btn btn--secondary`;
+    }
+  }
+}
+
+function selectQuestion(qId) {
+  appState.currentQuestionId = qId;
+  renderAll();
+  saveState();
+}
+
+function navigateStep(delta) {
+  const list = getFilteredQuestions();
+  if (list.length === 0) return;
+  const idx = list.findIndex(q => q.id === appState.currentQuestionId);
+  const nextIdx = idx === -1 ? 0 : Math.max(0, Math.min(list.length - 1, idx + delta));
+  appState.currentQuestionId = list[nextIdx].id;
+  renderAll();
+  saveState();
+}
+
+function handleChoiceSelect(subqId, choiceIdx) {
+  const q = QUESTIONS.find(item => item.subQuestions.some(s => s.id === subqId));
+  if (!q) return;
+  const sq = q.subQuestions.find(s => s.id === subqId);
+  if (!sq) return;
+
+  appState.answers[subqId] = {
+    value: choiceIdx,
+    checked: true,
+    isCorrect: choiceIdx === sq.correctIndex
+  };
+  renderAll();
+  saveState();
+}
+
+function handleGridPointClick(subqId, pointLabel) {
+  const q = QUESTIONS.find(item => item.subQuestions.some(s => s.id === subqId));
+  if (!q) return;
+  const sq = q.subQuestions.find(s => s.id === subqId);
+  if (!sq) return;
+
+  appState.answers[subqId] = {
+    value: pointLabel,
+    checked: true,
+    isCorrect: pointLabel === sq.correctPoint
+  };
+  renderAll();
+  saveState();
+}
+
+function handleNumberSubmit(subqId) {
+  const input = document.getElementById(`input-${subqId}`);
+  if (!input) return;
+  const raw = input.value.trim().replace(/,/g, ``);
+  const q = QUESTIONS.find(item => item.subQuestions.some(s => s.id === subqId));
+  if (!q) return;
+  const sq = q.subQuestions.find(s => s.id === subqId);
+  if (!sq) return;
+
+  if (raw === `` || Number.isNaN(Number(raw))) {
+    appState.answers[subqId] = {
+      value: raw,
+      checked: true,
+      isCorrect: false,
+      invalidInput: true
+    };
+    renderAll();
+    saveState();
+    return;
+  }
+
+  const num = Number(raw);
+  const tol = typeof sq.tolerance === `number` ? sq.tolerance : 0;
+  const ok = Math.abs(num - sq.answer) <= tol;
+
+  appState.answers[subqId] = {
+    value: raw,
+    checked: true,
+    isCorrect: ok,
+    invalidInput: false
+  };
+  renderAll();
+  saveState();
+}
+
+function handleNumberKeydown(ev, subqId) {
+  if (ev.key === `Enter`) {
+    ev.preventDefault();
+    handleNumberSubmit(subqId);
+  }
+}
+
+function handleEssayInput(subqId, val) {
+  const prev = appState.answers[subqId] || {};
+  appState.answers[subqId] = {
+    value: val,
+    checked: prev.checked || false,
+    isCorrect: prev.isCorrect || false,
+    selfScored: prev.selfScored || false
+  };
+  saveState();
+}
+
+function handleEssayCheck(subqId) {
+  const textarea = document.getElementById(`essay-${subqId}`);
+  const val = textarea ? textarea.value : ((appState.answers[subqId] && appState.answers[subqId].value) || ``);
+  const q = QUESTIONS.find(item => item.subQuestions.some(s => s.id === subqId));
+  if (!q) return;
+  const sq = q.subQuestions.find(s => s.id === subqId);
+  if (!sq) return;
+
+  const trimmed = val.trim();
+  const hits = sq.keywords.filter(kw => trimmed.includes(kw));
+  // Auto-pass if all keywords included and non-empty, otherwise mark partial until self-scored
+  const autoPass = trimmed.length >= 6 && hits.length === sq.keywords.length;
+
+  appState.answers[subqId] = {
+    value: val,
+    checked: true,
+    isCorrect: autoPass,
+    selfScored: autoPass
+  };
+  renderAll();
+  saveState();
+}
+
+function handleEssaySelfScore(subqId, passed) {
+  const prev = appState.answers[subqId] || {};
+  appState.answers[subqId] = {
+    value: prev.value || ``,
+    checked: true,
+    isCorrect: passed,
+    selfScored: true
+  };
+  renderAll();
+  saveState();
+}
+
+function handleResetClick(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.className = `btn btn--danger`;
+    btn.textContent = `もう一度押すと全記録を消去`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.className = `btn btn--secondary`;
+  btn.textContent = `解答記録をリセット`;
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  updateFilterButtons();
+  renderAll();
+  saveState();
+}
+
+// Interactive Simulators inside Diagrams
+function updateLensSimFromSlider(val) {
+  appState.simLensDist = Number(val);
+  const numEl = document.getElementById(`sim-lens-num`);
+  if (numEl) numEl.textContent = `${(appState.simLensDist * 5).toFixed(0)} cm`;
+  const svgMount = document.getElementById(`lens-sim-svg`);
+  if (svgMount) svgMount.innerHTML = buildLensSimSvg(appState.simLensDist);
+  saveState();
+}
+
+function updateWaveSimAmp(val) {
+  appState.simAmp = Number(val);
+  const label = document.getElementById(`sim-wave-amp-val`);
+  if (label) label.textContent = `${appState.simAmp.toFixed(1)} 目盛り`;
+  const svgMount = document.getElementById(`wave-sim-svg`);
+  if (svgMount) svgMount.innerHTML = buildWaveSimSvg(appState.simAmp, appState.simFreq);
+  saveState();
+}
+
+function updateWaveSimFreq(val) {
+  appState.simFreq = Number(val);
+  const label = document.getElementById(`sim-wave-freq-val`);
+  if (label) label.textContent = `${appState.simFreq} 回（${appState.simFreq * 250} Hz）`;
+  const svgMount = document.getElementById(`wave-sim-svg`);
+  if (svgMount) svgMount.innerHTML = buildWaveSimSvg(appState.simAmp, appState.simFreq);
+  saveState();
+}
+
+// ============================================================
+// SVG DIAGRAM BUILDERS (Token-referenced, crisp grids)
+// ============================================================
+function buildDiagramHtml(q) {
+  switch (q.diagramType) {
+    case `light_visibility`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：光源から直接届く光と、物体で乱反射して届く光</h3>
+            <span class="diagram-caption">直進と反射のしくみ</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" aria-label="光が直接届く場合と乱反射して届く場合の模式図">
+              <!-- Panel A: Direct -->
+              <rect x="8" y="8" width="298" height="194" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="22" y="30" font-size="13" font-weight="700" fill="var(--primary)">A：光源を直接見る（太陽・電灯・花火）</text>
+              <circle cx="70" cy="110" r="24" fill="var(--primary-container)" stroke="var(--data-2)" stroke-width="2.5"/>
+              <text x="70" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">光源</text>
+              <line x1="98" y1="110" x2="215" y2="110" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="215,110 205,104 205,116" fill="var(--data-2)"/>
+              <text x="156" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-2)">直進</text>
+              <circle cx="245" cy="110" r="18" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              <circle cx="236" cy="110" r="6" fill="var(--primary)"/>
+              <text x="245" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">目</text>
+
+              <!-- Panel B: Diffuse reflection -->
+              <rect x="334" y="8" width="298" height="194" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="348" y="30" font-size="13" font-weight="700" fill="var(--primary)">B：反射した光を見る（月・消しゴム）</text>
+              <circle cx="385" cy="70" r="18" fill="var(--primary-container)" stroke="var(--data-2)" stroke-width="2"/>
+              <text x="385" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">光源</text>
+              <!-- Object with rough top -->
+              <polyline points="420,145 430,138 440,145 450,138 460,145 470,138 480,145" fill="none" stroke="var(--outline)" stroke-width="2.5"/>
+              <rect x="420" y="145" width="60" height="30" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="450" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">物体</text>
+              <!-- Incoming & diffuse rays -->
+              <line x1="402" y1="84" x2="448" y2="138" stroke="var(--data-2)" stroke-width="2.5"/>
+              <line x1="448" y1="138" x2="545" y2="95" stroke="var(--data-1)" stroke-width="2.5"/>
+              <polygon points="545,95 534,94 538,105" fill="var(--data-1)"/>
+              <line x1="448" y1="138" x2="475" y2="75" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="448" y1="138" x2="415" y2="98" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="510" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="var(--data-1)">乱反射</text>
+              <circle cx="572" cy="88" r="16" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              <circle cx="564" cy="91" r="5" fill="var(--primary)"/>
+              <text x="572" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">目</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `mirror_law`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図1：鏡の反射角の定義 ／ 図2：全身を映す鏡の位置</h3>
+            <span class="diagram-caption">垂線（法線）の位置に注意</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" aria-label="入射角・反射角と全身鏡の図">
+              <!-- Fig 1: Law of reflection -->
+              <text x="16" y="24" font-size="13" font-weight="700" fill="var(--primary)">図1：光の反射</text>
+              <rect x="25" y="170" width="270" height="10" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="160" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">鏡の面</text>
+              <!-- Normal -->
+              <line x1="160" y1="45" x2="160" y2="170" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="160" y="158" width="12" height="12" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+              <text x="160" y="38" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">垂直な線（法線）</text>
+              <!-- Rays -->
+              <line x1="65" y1="65" x2="160" y2="170" stroke="var(--data-1)" stroke-width="3"/>
+              <polygon points="118,123 117,111 107,119" fill="var(--data-1)"/>
+              <line x1="160" y1="170" x2="255" y2="65" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="212,113 200,117 209,125" fill="var(--data-2)"/>
+              <!-- Angle arcs & labels a, b, c, d -->
+              <text x="95" y="155" font-size="14" font-weight="800" fill="var(--on-surface)">a</text>
+              <text x="136" y="128" font-size="14" font-weight="800" fill="var(--data-1)">b</text>
+              <text x="176" y="128" font-size="14" font-weight="800" fill="var(--data-2)">c</text>
+              <text x="218" y="155" font-size="14" font-weight="800" fill="var(--on-surface)">d</text>
+              <text x="65" y="55" font-size="11" font-weight="700" fill="var(--data-1)">入射光</text>
+              <text x="235" y="55" font-size="11" font-weight="700" fill="var(--data-2)">反射光</text>
+
+              <!-- Fig 2: Full body mirror -->
+              <line x1="320" y1="15" x2="320" y2="205" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="340" y="24" font-size="13" font-weight="700" fill="var(--primary)">図2：身長 160 cm と鏡</text>
+              <!-- Floor -->
+              <line x1="340" y1="190" x2="620" y2="190" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Person -->
+              <circle cx="420" cy="48" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              <circle cx="425" cy="48" r="2.5" fill="var(--primary)"/>
+              <line x1="420" y1="58" x2="420" y2="130" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="420" y1="130" x2="412" y2="190" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="420" y1="130" x2="428" y2="190" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="372" y="118" font-size="12" font-weight="700" fill="var(--on-surface)">160 cm</text>
+              <!-- Mirror on wall -->
+              <line x1="560" y1="30" x2="560" y2="190" stroke="var(--outline-variant)" stroke-width="2"/>
+              <rect x="556" y="43" width="8" height="76" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="580" y="84" font-size="12" font-weight="700" fill="var(--primary)">必要な鏡</text>
+              <!-- Rays from head and feet -->
+              <polyline points="420,38 556,43 428,48" fill="none" stroke="var(--data-1)" stroke-width="1.8"/>
+              <polyline points="420,190 556,119 428,48" fill="none" stroke="var(--data-2)" stroke-width="1.8"/>
+            </svg>
+          </div>
+        </div>`;
+
+    case `mirror_grid_interactive`: {
+      const rec = appState.answers[`q3_a`];
+      const chosen = rec ? rec.value : null;
+      const checked = rec && rec.checked;
+      const letters = [`A`, `B`, `C`, `D`, `E`, `F`, `G`];
+      // Grid: x = 0..10 (px: 40 + x*52), y = 0..7 (px: 20 + y*36)
+      const ox = 40;
+      const oy = 20;
+      const sx = 52;
+      const sy = 36;
+      const gx = x => ox + x * sx;
+      const gy = y => oy + y * sy;
+
+      let gridLines = ``;
+      for (let x = 0; x <= 10; x++) {
+        gridLines += `<line x1="${gx(x)}" y1="${gy(0)}" x2="${gx(x)}" y2="${gy(7)}" stroke="var(--outline-variant)" stroke-width="${x === 0 ? 1.5 : 1}"/>`;
+        gridLines += `<text x="${gx(x)}" y="${gy(7) + 16}" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">${x}</text>`;
+      }
+      for (let y = 0; y <= 7; y++) {
+        gridLines += `<line x1="${gx(0)}" y1="${gy(y)}" x2="${gx(10)}" y2="${gy(y)}" stroke="var(--outline-variant)" stroke-width="${y === 0 ? 1.5 : 1}"/>`;
+        gridLines += `<text x="${gx(0) - 14}" y="${gy(y) + 4}" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">${y}</text>`;
+      }
+
+      // If chosen, draw ray X(2,2) -> chosen(x,4) -> Y(8,3)
+      let rayMarkup = ``;
+      if (chosen) {
+        const idx = letters.indexOf(chosen);
+        const px = 2 + idx;
+        const isOk = chosen === `E`;
+        const col = isOk ? `var(--positive)` : `var(--error)`;
+        rayMarkup += `<polyline points="${gx(2)},${gy(2)} ${gx(px)},${gy(4)} ${gx(8)},${gy(3)}" fill="none" stroke="${col}" stroke-width="3"/>`;
+        if (checked) {
+          // Always show correct symmetric image X'(2,6) and guide line X'(2,6) -> Y(8,3)
+          rayMarkup += `<circle cx="${gx(2)}" cy="${gy(6)}" r="6" fill="var(--data-3)" stroke="var(--background)" stroke-width="1.5"/>`;
+          rayMarkup += `<text x="${gx(2) - 10}" y="${gy(6) + 18}" font-size="12" font-weight="800" fill="var(--data-3)">像 X'(2, 6)</text>`;
+          rayMarkup += `<line x1="${gx(2)}" y1="${gy(6)}" x2="${gx(8)}" y2="${gy(3)}" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="6 4"/>`;
+          if (!isOk) {
+            rayMarkup += `<polyline points="${gx(2)},${gy(2)} ${gx(6)},${gy(4)} ${gx(8)},${gy(3)}" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+          }
+        }
+      }
+
+      let hitPoints = ``;
+      letters.forEach((lt, i) => {
+        const xVal = 2 + i;
+        const isSelected = chosen === lt;
+        let fill = `var(--background)`;
+        let stroke = `var(--primary)`;
+        if (isSelected) {
+          fill = lt === `E` ? `var(--positive)` : `var(--error)`;
+          stroke = fill;
+        }
+        hitPoints += `
+          <g class="grid-hit" role="button" tabindex="0" aria-label="点 ${lt} (${xVal}, 4)"
+             onclick="handleGridPointClick('q3_a', '${lt}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleGridPointClick('q3_a','${lt}');}">
+            <circle class="hit-ring" cx="${gx(xVal)}" cy="${gy(4)}" r="15" fill="transparent"/>
+            <circle cx="${gx(xVal)}" cy="${gy(4)}" r="7" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+            <text x="${gx(xVal)}" y="${gy(4) + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${lt}</text>
+          </g>`;
+      });
+
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">作図グリッド：物体 X(2,2) から鏡(y＝4)で反射して目 Y(8,3) に届く光</h3>
+            <span class="diagram-caption">1目盛り＝1 cm</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 296" xmlns="http://www.w3.org/2000/svg" aria-label="鏡の反射作図用グリッド">
+              ${gridLines}
+              <!-- Mirror at y=4 -->
+              <line x1="${gx(1)}" y1="${gy(4)}" x2="${gx(9)}" y2="${gy(4)}" stroke="var(--on-surface)" stroke-width="4"/>
+              <text x="${gx(9) + 6}" y="${gy(4) + 4}" font-size="12" font-weight="700" fill="var(--on-surface)">鏡</text>
+              ${rayMarkup}
+              <!-- Object X -->
+              <circle cx="${gx(2)}" cy="${gy(2)}" r="7" fill="var(--data-2)"/>
+              <text x="${gx(2)}" y="${gy(2) - 12}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--data-2)">物体 X (2, 2)</text>
+              <!-- Eye Y -->
+              <circle cx="${gx(8)}" cy="${gy(3)}" r="9" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5"/>
+              <circle cx="${gx(8) - 3}" cy="${gy(3)}" r="3.5" fill="var(--primary)"/>
+              <text x="${gx(8)}" y="${gy(3) - 14}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--primary)">目 Y (8, 3)</text>
+              ${hitPoints}
+            </svg>
+          </div>
+          <p class="grid-instruction">操作：鏡の上の点 A〜G を直接クリックして反射点 P を作図してください（現在：${chosen ? `点 ${chosen} を選択` : `未選択`}）。</p>
+        </div>`;
+    }
+
+    case `refraction_tir`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：水中から空気中へ出る光の屈折と全反射</h3>
+            <span class="diagram-caption">水側より空気側の角度が大きい</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" aria-label="光の屈折と全反射の模式図">
+              <!-- Left: Refraction water -> air -->
+              <rect x="10" y="10" width="295" height="95" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <rect x="10" y="105" width="295" height="105" fill="var(--primary-container)" stroke="var(--outline-variant)"/>
+              <text x="22" y="30" font-size="12" font-weight="700" fill="var(--on-surface)">空気</text>
+              <text x="22" y="196" font-size="12" font-weight="700" fill="var(--on-primary-container)">水（またはガラス）</text>
+              <line x1="158" y1="20" x2="158" y2="200" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="110" y1="195" x2="158" y2="105" stroke="var(--data-1)" stroke-width="3"/>
+              <line x1="158" y1="105" x2="265" y2="35" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="265,35 253,37 259,46" fill="var(--data-2)"/>
+              <text x="115" y="142" font-size="11" font-weight="700" fill="var(--data-1)">入射角(小)</text>
+              <text x="172" y="66" font-size="11" font-weight="700" fill="var(--data-2)">屈折角(大)</text>
+
+              <!-- Right: Total Internal Reflection -->
+              <rect x="335" y="10" width="295" height="95" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <rect x="335" y="105" width="295" height="105" fill="var(--primary-container)" stroke="var(--outline-variant)"/>
+              <text x="347" y="30" font-size="12" font-weight="700" fill="var(--on-surface)">空気（光が出ない）</text>
+              <text x="347" y="196" font-size="12" font-weight="700" fill="var(--on-primary-container)">水・ガラス（全反射）</text>
+              <line x1="482" y1="20" x2="482" y2="200" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="365" y1="175" x2="482" y2="105" stroke="var(--data-1)" stroke-width="3"/>
+              <line x1="482" y1="105" x2="600" y2="175" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="600,175 593,164 587,174" fill="var(--data-2)"/>
+              <text x="482" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-primary-container)">入射角が大きい → すべて反射</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `lens_grid_interactive`: {
+      const rec = appState.answers[`q5_a`];
+      const chosen = rec ? rec.value : null;
+      const checked = rec && rec.checked;
+      // Grid x = -7..+7, y = -3..+3
+      const cx = 300;
+      const cy = 140;
+      const u = 36;
+      const gx = x => cx + x * u;
+      const gy = y => cy - y * u;
+
+      let gridLines = ``;
+      for (let x = -7; x <= 7; x++) {
+        gridLines += `<line x1="${gx(x)}" y1="${gy(3)}" x2="${gx(x)}" y2="${gy(-3)}" stroke="var(--outline-variant)" stroke-width="${x === 0 ? 2 : 1}"/>`;
+      }
+      for (let y = -3; y <= 3; y++) {
+        gridLines += `<line x1="${gx(-7)}" y1="${gy(y)}" x2="${gx(7)}" y2="${gy(y)}" stroke="${y === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${y === 0 ? 1.5 : 1}"/>`;
+      }
+
+      // Candidates on right side
+      const cands = [
+        { id: `P1`, x: 2, y: -2, label: `P1 (10cm, 下2)` },
+        { id: `P2`, x: 3, y: -1, label: `P2 (15cm, 下1)` },
+        { id: `P3`, x: 4, y: -2, label: `P3 (20cm, 下2)` },
+        { id: `P4`, x: 6, y: -2, label: `P4 (30cm, 下2)` }
+      ];
+
+      let rays = ``;
+      if (checked) {
+        // Show all 3 principal rays to P2 (3, -1)
+        rays += `<polyline points="${gx(-6)},${gy(2)} ${gx(0)},${gy(2)} ${gx(5)},${gy(-3)}" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>`;
+        rays += `<polyline points="${gx(-6)},${gy(2)} ${gx(6)},${gy(-2)}" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>`;
+        rays += `<polyline points="${gx(-6)},${gy(2)} ${gx(-2)},${gy(0)} ${gx(0)},${gy(-1)} ${gx(6)},${gy(-1)}" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="5 3"/>`;
+        // Draw real image arrow at x=3, y=0 to -1
+        rays += `<line x1="${gx(3)}" y1="${gy(0)}" x2="${gx(3)}" y2="${gy(-1) + 4}" stroke="var(--positive)" stroke-width="4"/>`;
+        rays += `<polygon points="${gx(3)},${gy(-1)} ${gx(3) - 6},${gy(-1) - 10} ${gx(3) + 6},${gy(-1) - 10}" fill="var(--positive)"/>`;
+      } else if (chosen) {
+        const c = cands.find(item => item.id === chosen);
+        if (c) {
+          rays += `<line x1="${gx(c.x)}" y1="${gy(0)}" x2="${gx(c.x)}" y2="${gy(c.y)}" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="4 3"/>`;
+        }
+      }
+
+      let candMarkup = ``;
+      for (const c of cands) {
+        const isSel = chosen === c.id;
+        let fill = `var(--background)`;
+        let stroke = `var(--primary)`;
+        if (isSel) {
+          fill = c.id === `P2` ? `var(--positive)` : `var(--error)`;
+          stroke = fill;
+        }
+        candMarkup += `
+          <g class="grid-hit" role="button" tabindex="0" aria-label="候補点 ${c.id}"
+             onclick="handleGridPointClick('q5_a', '${c.id}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleGridPointClick('q5_a','${c.id}');}">
+            <circle class="hit-ring" cx="${gx(c.x)}" cy="${gy(c.y)}" r="15" fill="transparent"/>
+            <circle cx="${gx(c.x)}" cy="${gy(c.y)}" r="7" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+            <text x="${gx(c.x)}" y="${gy(c.y) + 21}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-surface)">${c.id}</text>
+          </g>`;
+      }
+
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">作図グリッド：凸レンズによる実像（1目盛り＝5 cm、焦点距離 f＝10 cm）</h3>
+            <span class="diagram-caption">候補点 P1〜P4 をクリックして選択</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" aria-label="凸レンズの作図グリッド">
+              ${gridLines}
+              <!-- Convex lens at x=0 -->
+              <ellipse cx="${gx(0)}" cy="${gy(0)}" rx="10" ry="102" fill="var(--primary-container)" fill-opacity="0.7" stroke="var(--primary)" stroke-width="2.5"/>
+              <text x="${gx(0)}" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">凸レンズ</text>
+              <!-- Focal points F1(-2,0), F2(+2,0) -->
+              <circle cx="${gx(-2)}" cy="${gy(0)}" r="5" fill="var(--data-2)"/>
+              <text x="${gx(-2)}" y="${gy(0) + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-2)">F1</text>
+              <circle cx="${gx(2)}" cy="${gy(0)}" r="5" fill="var(--data-2)"/>
+              <text x="${gx(2)}" y="${gy(0) + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-2)">F2</text>
+              <!-- Object arrow at x=-6, y=0..2 -->
+              <line x1="${gx(-6)}" y1="${gy(0)}" x2="${gx(-6)}" y2="${gy(2) + 8}" stroke="var(--on-surface)" stroke-width="4"/>
+              <polygon points="${gx(-6)},${gy(2)} ${gx(-6) - 6},${gy(2) + 10} ${gx(-6) + 6},${gy(2) + 10}" fill="var(--on-surface)"/>
+              <text x="${gx(-6)}" y="${gy(0) + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">物体(30cm)</text>
+              ${rays}
+              ${candMarkup}
+            </svg>
+          </div>
+          <p class="grid-instruction">操作：像の先端（矢印の頭）ができる点 P1〜P4 をクリックしてください（現在：${chosen ? `${chosen} を選択` : `未選択`}）。</p>
+          <details style="margin-top:0.75rem;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--primary);">確認用：凸レンズ光線シミュレーターを開く（物体位置を動かして確認）</summary>
+            <div style="margin-top:0.75rem;">
+              <div class="svg-wrap" id="lens-sim-svg">${buildLensSimSvg(appState.simLensDist)}</div>
+              <div class="sim-controls">
+                <div class="sim-control-group">
+                  <label for="sim-lens-range" class="field-label">物体とレンズの距離（焦点距離 f＝10 cm）</label>
+                  <input type="range" id="sim-lens-range" min="1" max="7" step="0.5" value="${appState.simLensDist}" oninput="updateLensSimFromSlider(this.value)">
+                  <span class="sim-readout" id="sim-lens-num">${(appState.simLensDist * 5).toFixed(0)} cm</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>`;
+    }
+
+    case `lens_bench`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：光学台を使った凸レンズの実験</h3>
+            <span class="diagram-caption">同じ大きさの実像＝焦点距離の2倍</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" aria-label="光学台の実験装置図">
+              <rect x="30" y="140" width="580" height="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+              <!-- Optical axis -->
+              <line x1="50" y1="80" x2="590" y2="80" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <!-- Candle at x=120 -->
+              <rect x="112" y="80" width="16" height="60" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <path d="M120 44 C128 58 128 72 120 78 C112 72 112 58 120 44 Z" fill="var(--data-2)"/>
+              <text x="120" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">ろうそく</text>
+              <!-- Lens at x=320 -->
+              <ellipse cx="320" cy="80" rx="10" ry="52" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+              <rect x="310" y="132" width="20" height="8" fill="var(--primary)"/>
+              <text x="320" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">凸レンズ</text>
+              <!-- Screen at x=520 -->
+              <rect x="515" y="25" width="10" height="115" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="520" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">スクリーン</text>
+              <!-- Distance labels -->
+              <line x1="120" y1="22" x2="318" y2="22" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="219" y="16" text-anchor="middle" font-size="12" font-weight="800" fill="var(--tertiary)">20 cm</text>
+              <line x1="322" y1="22" x2="520" y2="22" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="421" y="16" text-anchor="middle" font-size="12" font-weight="800" fill="var(--tertiary)">20 cm</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `real_vs_virtual`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：焦点の外側（実像）と焦点の内側（虚像）</h3>
+            <span class="diagram-caption">光の進み方の違い</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" aria-label="実像と虚像の比較図">
+              <!-- Left: Real image -->
+              <rect x="8" y="8" width="300" height="174" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <text x="20" y="28" font-size="13" font-weight="800" fill="var(--primary)">実像（物体が焦点 F の外側）</text>
+              <line x1="20" y1="105" x2="296" y2="105" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <ellipse cx="158" cy="105" rx="6" ry="50" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <circle cx="110" cy="105" r="3.5" fill="var(--data-2)"/><text x="110" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">F</text>
+              <circle cx="206" cy="105" r="3.5" fill="var(--data-2)"/><text x="206" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">F</text>
+              <line x1="70" y1="105" x2="70" y2="70" stroke="var(--on-surface)" stroke-width="3"/>
+              <polyline points="70,70 158,70 264,148" fill="none" stroke="var(--data-1)" stroke-width="2"/>
+              <line x1="70" y1="70" x2="264" y2="148" stroke="var(--data-2)" stroke-width="2"/>
+              <line x1="264" y1="105" x2="264" y2="148" stroke="var(--positive)" stroke-width="3"/>
+              <text x="242" y="168" font-size="11" font-weight="700" fill="var(--positive)">倒立の実像</text>
+
+              <!-- Right: Virtual image -->
+              <rect x="332" y="8" width="300" height="174" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <text x="344" y="28" font-size="13" font-weight="800" fill="var(--primary)">虚像（物体が焦点 F の内側）</text>
+              <line x1="344" y1="115" x2="620" y2="115" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <ellipse cx="490" cy="115" rx="6" ry="50" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <circle cx="430" cy="115" r="3.5" fill="var(--data-2)"/><text x="430" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">F</text>
+              <circle cx="550" cy="115" r="3.5" fill="var(--data-2)"/><text x="550" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">F</text>
+              <!-- Object inside F -->
+              <line x1="458" y1="115" x2="458" y2="85" stroke="var(--on-surface)" stroke-width="3"/>
+              <!-- Diverging rays to right + dashed backward extension -->
+              <polyline points="458,85 490,85 570,125" fill="none" stroke="var(--data-1)" stroke-width="2"/>
+              <line x1="458" y1="85" x2="570" y2="145" stroke="var(--data-2)" stroke-width="2"/>
+              <line x1="490" y1="85" x2="420" y2="50" stroke="var(--data-1)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="458" y1="85" x2="420" y2="65" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="426" y1="115" x2="426" y2="54" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="3 2"/>
+              <text x="352" y="60" font-size="11" font-weight="700" fill="var(--tertiary)">正立の虚像</text>
+              <text x="576" y="136" font-size="11" font-weight="700" fill="var(--on-surface)">のぞく目</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `sound_medium_vacuum`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図1：真空容器の実験 ／ 図2：おんさの共鳴実験</h3>
+            <span class="diagram-caption">音は「空気（物質）の波」として伝わる</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" aria-label="真空容器実験とおんさ共鳴の図">
+              <!-- Vacuum jar -->
+              <text x="20" y="24" font-size="13" font-weight="700" fill="var(--primary)">図1：空気を抜く実験</text>
+              <path d="M70 165 L70 70 C70 40 210 40 210 70 L210 165 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+              <rect x="115" y="75" width="50" height="32" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="140" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">ブザー</text>
+              <line x1="140" y1="107" x2="140" y2="128" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="140,128 162,140 140,145" fill="var(--data-2)"/>
+              <text x="168" y="142" font-size="11" fill="var(--on-surface)">吹き流し</text>
+              <line x1="210" y1="150" x2="275" y2="150" stroke="var(--outline)" stroke-width="4"/>
+              <text x="242" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">真空ポンプへ</text>
+
+              <!-- Tuning forks resonance -->
+              <line x1="315" y1="15" x2="315" y2="175" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="335" y="24" font-size="13" font-weight="700" fill="var(--primary)">図2：同じおんさ A と B の共鳴</text>
+              <rect x="350" y="120" width="90" height="45" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="395" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">おんさ A</text>
+              <path d="M385 120 L385 65 M405 120 L405 65 M385 100 L405 100" fill="none" stroke="var(--primary)" stroke-width="4"/>
+              <!-- Sound waves -->
+              <path d="M448 80 Q458 95 448 110" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+              <path d="M464 72 Q476 95 464 118" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+              <path d="M480 65 Q494 95 480 125" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+              <rect x="510" y="120" width="90" height="45" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="555" y="147" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">おんさ B</text>
+              <path d="M545 120 L545 65 M565 120 L565 65 M545 100 L565 100" fill="none" stroke="var(--data-3)" stroke-width="4"/>
+            </svg>
+          </div>
+        </div>`;
+
+    case `sound_speed_calc`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：やまびこ（往復）と 100 m 走の音による計測の遅れ</h3>
+            <span class="diagram-caption">音の速さ ＝ 約 340 m/s</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg" aria-label="やまびこと100m走計測誤差の模式図">
+              <!-- Echo -->
+              <text x="16" y="24" font-size="13" font-weight="700" fill="var(--primary)">(2) やまびこ＝往復で 4 秒</text>
+              <circle cx="55" cy="95" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="55" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">自分</text>
+              <polygon points="240,145 265,45 295,145" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="268" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">がけ</text>
+              <line x1="75" y1="80" x2="245" y2="80" stroke="var(--data-1)" stroke-width="2.5"/>
+              <polygon points="245,80 235,75 235,85" fill="var(--data-1)"/>
+              <text x="160" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-1)">行き（2秒）</text>
+              <line x1="245" y1="104" x2="75" y2="104" stroke="var(--data-2)" stroke-width="2.5"/>
+              <polygon points="75,104 85,99 85,109" fill="var(--data-2)"/>
+              <text x="160" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">帰り（2秒）</text>
+
+              <!-- 100m dash -->
+              <line x1="320" y1="15" x2="320" y2="165" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="340" y="24" font-size="13" font-weight="700" fill="var(--primary)">(3) スタート音が届くまでの遅れ</text>
+              <line x1="350" y1="125" x2="610" y2="125" stroke="var(--outline)" stroke-width="2"/>
+              <circle cx="375" cy="95" r="10" fill="var(--data-2)"/>
+              <text x="375" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">スターター</text>
+              <circle cx="580" cy="95" r="10" fill="var(--primary)"/>
+              <text x="580" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">計測係</text>
+              <line x1="388" y1="95" x2="565" y2="95" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="478" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-1)">102 m（音が届くのに時間がかかる）</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `amplitude_frequency_intro`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：弦の振動における「振幅」と「1回の振動」</h3>
+            <span class="diagram-caption">1往復 ＝ 1回の振動</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" aria-label="弦の振幅と1往復の振動を表す図">
+              <line x1="40" y1="80" x2="600" y2="80" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="40" cy="80" r="6" fill="var(--on-surface)"/>
+              <circle cx="600" cy="80" r="6" fill="var(--on-surface)"/>
+              <path d="M40 80 Q320 20 600 80" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+              <path d="M40 80 Q320 140 600 80" fill="none" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="5 3"/>
+              <!-- Amplitude arrow -->
+              <line x1="320" y1="80" x2="320" y2="50" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="320,50 315,59 325,59" fill="var(--data-2)"/>
+              <text x="334" y="68" font-size="13" font-weight="800" fill="var(--data-2)">振幅（中心から端までの振れ幅）</text>
+              <text x="140" y="138" font-size="12" font-weight="700" fill="var(--primary)">上→下→元の位置（1往復）＝ 1回の振動</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `oscilloscope_quiz`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">オシロスコープ波形 A〜D（横1目盛り＝0.0005秒、全幅8目盛り＝0.004秒）</h3>
+            <span class="diagram-caption">山と谷の回数・中心からの高さに注目</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:var(--space-md);">
+            ${buildScopePanel(`A`, 1.5, 2, `var(--data-1)`)}
+            ${buildScopePanel(`B`, 2.5, 2, `var(--data-2)`)}
+            ${buildScopePanel(`C`, 1.5, 4, `var(--data-3)`)}
+            ${buildScopePanel(`D`, 1.0, 1, `var(--data-4)`)}
+          </div>
+          <details style="margin-top:0.75rem;">
+            <summary style="cursor:pointer; font-weight:700; color:var(--primary);">波形シミュレーターで振幅と振動数の変化を確かめる</summary>
+            <div style="margin-top:0.75rem;">
+              <div class="svg-wrap" id="wave-sim-svg">${buildWaveSimSvg(appState.simAmp, appState.simFreq)}</div>
+              <div class="sim-controls">
+                <div class="sim-control-group">
+                  <label for="sim-amp-range" class="field-label">振幅（音の大きさ）</label>
+                  <input type="range" id="sim-amp-range" min="0.5" max="2.8" step="0.1" value="${appState.simAmp}" oninput="updateWaveSimAmp(this.value)">
+                  <span class="sim-readout" id="sim-wave-amp-val">${appState.simAmp.toFixed(1)} 目盛り</span>
+                </div>
+                <div class="sim-control-group">
+                  <label for="sim-freq-range" class="field-label">振動数（音の高さ）</label>
+                  <input type="range" id="sim-freq-range" min="1" max="6" step="1" value="${appState.simFreq}" oninput="updateWaveSimFreq(this.value)">
+                  <span class="sim-readout" id="sim-wave-freq-val">${appState.simFreq} 回（${appState.simFreq * 250} Hz）</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>`;
+
+    case `monochord_table`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">モノコードの実験条件一覧（ア〜オ）</h3>
+            <span class="diagram-caption">弦を短く・細く・強く張るほど高い音</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="summary-table" style="background:var(--background); border:1px solid var(--outline-variant);">
+              <thead>
+                <tr style="background:var(--surface-container);">
+                  <th style="padding:8px 12px; width:auto;">弦の記号</th>
+                  <th style="padding:8px 12px; width:auto;">弦の太さ</th>
+                  <th style="padding:8px 12px; width:auto;">弦の長さ</th>
+                  <th style="padding:8px 12px; width:auto;">おもりの重さ（張る強さ）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="padding:8px 12px; font-weight:800;">ア</td><td style="padding:8px 12px;">細い</td><td style="padding:8px 12px;">20 cm</td><td style="padding:8px 12px;">1000 g</td></tr>
+                <tr><td style="padding:8px 12px; font-weight:800;">イ</td><td style="padding:8px 12px;">太い</td><td style="padding:8px 12px;">60 cm</td><td style="padding:8px 12px;">1000 g</td></tr>
+                <tr><td style="padding:8px 12px; font-weight:800;">ウ</td><td style="padding:8px 12px;">太い</td><td style="padding:8px 12px;">40 cm</td><td style="padding:8px 12px;">500 g</td></tr>
+                <tr><td style="padding:8px 12px; font-weight:800;">エ</td><td style="padding:8px 12px;">太い</td><td style="padding:8px 12px;">60 cm</td><td style="padding:8px 12px;">500 g</td></tr>
+                <tr><td style="padding:8px 12px; font-weight:800;">オ</td><td style="padding:8px 12px;">細い</td><td style="padding:8px 12px;">60 cm</td><td style="padding:8px 12px;">500 g</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+
+    case `test_tubes_doppler`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">図解：水の量を変えた試験管 A〜F とドップラー効果</h3>
+            <span class="diagram-caption">何が振動しているかを見極める</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" aria-label="試験管A〜Fと救急車のドップラー効果の図">
+              <text x="16" y="24" font-size="13" font-weight="700" fill="var(--primary)">試験管 A〜F（Aが水少・Fが水多）</text>
+              ${[`A`, `B`, `C`, `D`, `E`, `F`].map((lbl, idx) => {
+                const x = 35 + idx * 44;
+                const waterH = 14 + idx * 16;
+                const yTop = 44;
+                const h = 110;
+                return `
+                  <rect x="${x}" y="${yTop}" width="24" height="${h}" rx="0" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+                  <rect x="${x + 1}" y="${yTop + h - waterH}" width="22" height="${waterH - 1}" fill="var(--primary-container)"/>
+                  <text x="${x + 12}" y="${yTop + h + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${lbl}</text>
+                `;
+              }).join(``)}
+
+              <!-- Doppler -->
+              <line x1="320" y1="15" x2="320" y2="175" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="340" y="24" font-size="13" font-weight="700" fill="var(--primary)">動く救急車（右へ移動中 →）</text>
+              <!-- Waves compressed on right, stretched on left -->
+              <circle cx="440" cy="105" r="24" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+              <circle cx="425" cy="105" r="46" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+              <circle cx="410" cy="105" r="68" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+              <rect x="445" y="92" width="46" height="24" fill="var(--background)" stroke="var(--error)" stroke-width="2.5"/>
+              <text x="468" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="var(--error)">救急車</text>
+              <text x="342" y="156" font-size="11" font-weight="700" fill="var(--on-surface-variant)">遠ざかる：波が広い(低い)</text>
+              <text x="515" y="156" font-size="11" font-weight="700" fill="var(--data-1)">近づく：波が密(高い)</text>
+            </svg>
+          </div>
+        </div>`;
+
+    case `summary_compare`:
+      return `
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <h3 class="diagram-title">記述対策：光と音の現象まとめ比較表</h3>
+            <span class="diagram-caption">キーワードを意識して自分の言葉で表現しよう</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="summary-table" style="background:var(--background); border:1px solid var(--outline-variant);">
+              <thead>
+                <tr style="background:var(--surface-container);">
+                  <th style="padding:8px 12px; width:28%;">現象</th>
+                  <th style="padding:8px 12px; width:72%;">記述に入れるべき必須の考え方</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:8px 12px; font-weight:700;">雷・花火の時間差</td>
+                  <td style="padding:8px 12px;">「光の速さ」と「音の速さ」を比較して、音がはるかにおそいことを述べる。</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px; font-weight:700;">おんさの間に板</td>
+                  <td style="padding:8px 12px;">板がじゃまをして「空気の振動」が B に伝わりにくくなることを述べる。</td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 12px; font-weight:700;">水底が浅く見える</td>
+                  <td style="padding:8px 12px;">水面で「光が屈折」して目に届き、「光の延長線上」に見えることを述べる。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+
+    default:
+      return ``;
+  }
+}
+
+function buildScopePanel(label, ampDiv, cycles, colorToken) {
+  const w = 260;
+  const h = 132;
+  const padX = 20;
+  const padY = 16;
+  const plotW = w - padX * 2;
+  const plotH = h - padY * 2;
+  const midY = padY + plotH / 2;
+  const divX = plotW / 8;
+  const divY = plotH / 6; // ±3 div
+
+  let grid = ``;
+  for (let i = 0; i <= 8; i++) {
+    const x = padX + i * divX;
+    grid += `<line x1="${x}" y1="${padY}" x2="${x}" y2="${padY + plotH}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+  }
+  for (let j = -3; j <= 3; j++) {
+    const y = midY - j * divY;
+    grid += `<line x1="${padX}" y1="${y}" x2="${padX + plotW}" y2="${y}" stroke="${j === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${j === 0 ? 1.5 : 1}"/>`;
+  }
+
+  let pts = [];
+  const steps = 120;
+  for (let k = 0; k <= steps; k++) {
+    const t = k / steps;
+    const x = padX + t * plotW;
+    const y = midY - Math.sin(t * cycles * Math.PI * 2) * ampDiv * divY;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+
+  return `
+    <div style="background:var(--background); border:1px solid var(--outline-variant); padding:8px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:800; margin-bottom:4px;">
+        <span>波形 ${label}</span>
+        <span style="color:var(--on-surface-variant); font-weight:600;">振幅 ${ampDiv} ／ ${cycles}回</span>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-label="オシロスコープ波形 ${label}">
+        ${grid}
+        <polyline points="${pts.join(` `)}" fill="none" stroke="${colorToken}" stroke-width="2.5"/>
+      </svg>
+    </div>`;
+}
+
+function buildWaveSimSvg(ampDiv, cycles) {
+  const w = 520;
+  const h = 150;
+  const padX = 24;
+  const padY = 15;
+  const plotW = w - padX * 2;
+  const plotH = h - padY * 2;
+  const midY = padY + plotH / 2;
+  const divX = plotW / 8;
+  const divY = plotH / 6;
+
+  let grid = ``;
+  for (let i = 0; i <= 8; i++) {
+    const x = padX + i * divX;
+    grid += `<line x1="${x}" y1="${padY}" x2="${x}" y2="${padY + plotH}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+  }
+  for (let j = -3; j <= 3; j++) {
+    const y = midY - j * divY;
+    grid += `<line x1="${padX}" y1="${y}" x2="${padX + plotW}" y2="${y}" stroke="${j === 0 ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${j === 0 ? 1.5 : 1}"/>`;
+  }
+
+  let pts = [];
+  for (let k = 0; k <= 160; k++) {
+    const t = k / 160;
+    const x = padX + t * plotW;
+    const y = midY - Math.sin(t * cycles * Math.PI * 2) * ampDiv * divY;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+
+  return `
+    <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-label="波形シミュレーター">
+      ${grid}
+      <polyline points="${pts.join(` `)}" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+    </svg>`;
+}
+
+function buildLensSimSvg(aUnits) {
+  // f = 2 units (10 cm), object height = 1.5 units
+  const f = 2;
+  const objH = 1.5;
+  const cx = 280;
+  const cy = 120;
+  const u = 32;
+  const gx = x => cx + x * u;
+  const gy = y => cy - y * u;
+
+  let grid = ``;
+  for (let x = -8; x <= 8; x++) {
+    grid += `<line x1="${gx(x)}" y1="${gy(3.2)}" x2="${gx(x)}" y2="${gy(-3.2)}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+  }
+  grid += `<line x1="${gx(-8)}" y1="${gy(0)}" x2="${gx(8)}" y2="${gy(0)}" stroke="var(--on-surface)" stroke-width="1.5"/>`;
+
+  let statusLabel = ``;
+  let rayMarkup = ``;
+  if (Math.abs(aUnits - f) < 0.05) {
+    statusLabel = `物体が焦点上（10 cm）：光が平行になり像はできません`;
+    rayMarkup += `<polyline points="${gx(-aUnits)},${gy(objH)} ${gx(0)},${gy(objH)} ${gx(7)},${gy(objH - (objH / f) * 7)}" fill="none" stroke="var(--data-1)" stroke-width="2"/>`;
+    rayMarkup += `<line x1="${gx(-aUnits)}" y1="${gy(objH)}" x2="${gx(7)}" y2="${gy(-objH * (7 / aUnits))}" stroke="var(--data-2)" stroke-width="2"/>`;
+  } else if (aUnits > f) {
+    const bUnits = (aUnits * f) / (aUnits - f);
+    const imgH = -objH * (bUnits / aUnits);
+    const bx = Math.min(8, bUnits);
+    const by = Math.max(-3.2, imgH);
+    statusLabel = `実像：距離 ${(bUnits * 5).toFixed(1)} cm（倒立）`;
+    rayMarkup += `<polyline points="${gx(-aUnits)},${gy(objH)} ${gx(0)},${gy(objH)} ${gx(bx)},${gy(by)}" fill="none" stroke="var(--data-1)" stroke-width="2"/>`;
+    rayMarkup += `<line x1="${gx(-aUnits)}" y1="${gy(objH)}" x2="${gx(bx)}" y2="${gy(by)}" stroke="var(--data-2)" stroke-width="2"/>`;
+    if (bUnits <= 8 && Math.abs(imgH) <= 3.2) {
+      rayMarkup += `<line x1="${gx(bUnits)}" y1="${gy(0)}" x2="${gx(bUnits)}" y2="${gy(imgH)}" stroke="var(--positive)" stroke-width="3.5"/>`;
+    }
+  } else {
+    // Virtual image
+    const bUnits = (aUnits * f) / (aUnits - f); // negative
+    const imgH = -objH * (bUnits / aUnits); // positive
+    statusLabel = `虚像：レンズをのぞくと正立で拡大して見えます`;
+    rayMarkup += `<polyline points="${gx(-aUnits)},${gy(objH)} ${gx(0)},${gy(objH)} ${gx(4)},${gy(objH - (objH / f) * 4)}" fill="none" stroke="var(--data-1)" stroke-width="2"/>`;
+    rayMarkup += `<line x1="${gx(-aUnits)}" y1="${gy(objH)}" x2="${gx(4)}" y2="${gy(-objH * (4 / aUnits))}" stroke="var(--data-2)" stroke-width="2"/>`;
+    rayMarkup += `<line x1="${gx(0)}" y1="${gy(objH)}" x2="${gx(Math.max(-8, bUnits))}" y2="${gy(Math.min(3.2, imgH))}" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    rayMarkup += `<line x1="${gx(-aUnits)}" y1="${gy(objH)}" x2="${gx(Math.max(-8, bUnits))}" y2="${gy(Math.min(3.2, imgH))}" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    if (bUnits >= -8 && imgH <= 3.2) {
+      rayMarkup += `<line x1="${gx(bUnits)}" y1="${gy(0)}" x2="${gx(bUnits)}" y2="${gy(imgH)}" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="4 2"/>`;
+    }
+  }
+
+  return `
+    <svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" aria-label="凸レンズ光線シミュレーター">
+      ${grid}
+      <ellipse cx="${gx(0)}" cy="${gy(0)}" rx="7" ry="86" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+      <circle cx="${gx(-2)}" cy="${gy(0)}" r="4" fill="var(--data-2)"/>
+      <circle cx="${gx(2)}" cy="${gy(0)}" r="4" fill="var(--data-2)"/>
+      <line x1="${gx(-aUnits)}" y1="${gy(0)}" x2="${gx(-aUnits)}" y2="${gy(objH)}" stroke="var(--on-surface)" stroke-width="4"/>
+      ${rayMarkup}
+      <text x="12" y="20" font-size="12" font-weight="800" fill="var(--primary)">${statusLabel}</text>
+    </svg>`;
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+function renderKpis() {
+  let answeredQs = 0;
+  let correctQs = 0;
+  let ch1Correct = 0;
+  let ch2Correct = 0;
+
+  for (const q of QUESTIONS) {
+    const st = getQuestionStatus(q);
+    if (st !== `unanswered`) answeredQs++;
+    if (st === `correct`) {
+      correctQs++;
+      if (q.chapter === `ch1`) ch1Correct++;
+      if (q.chapter === `ch2`) ch2Correct++;
+    }
+  }
+
+  const totalEl = document.getElementById(`kpi-total-answered`);
+  const totalRateEl = document.getElementById(`kpi-total-rate`);
+  const corrEl = document.getElementById(`kpi-correct-count`);
+  const corrRateEl = document.getElementById(`kpi-correct-rate`);
+  const ch1El = document.getElementById(`kpi-ch1-score`);
+  const ch2El = document.getElementById(`kpi-ch2-score`);
+
+  if (totalEl) totalEl.textContent = `${answeredQs} / ${QUESTIONS.length} 問`;
+  if (totalRateEl) totalRateEl.textContent = `解答率 ${Math.round((answeredQs / QUESTIONS.length) * 100)}%`;
+  if (corrEl) corrEl.textContent = `${correctQs} 問正解`;
+  if (corrRateEl) {
+    corrRateEl.textContent = answeredQs > 0
+      ? `解答済み正答率 ${Math.round((correctQs / answeredQs) * 100)}%`
+      : `まずは1問目から挑戦しよう`;
+  }
+  if (ch1El) ch1El.textContent = `${ch1Correct} / 7`;
+  if (ch2El) ch2El.textContent = `${ch2Correct} / 7`;
+}
+
+function renderNav() {
+  const nav = document.getElementById(`q-nav-grid`);
+  const countLabel = document.getElementById(`filter-count-label`);
+  if (!nav) return;
+
+  const list = getFilteredQuestions();
+  if (countLabel) countLabel.textContent = `${list.length}問を表示中`;
+
+  if (list.length === 0) {
+    nav.innerHTML = `<span style="color:var(--positive); font-weight:700;">未解答・要復習の問題はありません！全問クリアです。</span>`;
+    return;
+  }
+
+  nav.innerHTML = list.map(q => {
+    const num = QUESTIONS.findIndex(item => item.id === q.id) + 1;
+    const st = getQuestionStatus(q);
+    const isCur = q.id === appState.currentQuestionId;
+    let cls = `q-nav-btn`;
+    if (st === `correct`) cls += ` is-correct`;
+    else if (st === `wrong` || st === `partial`) cls += ` is-wrong`;
+    if (isCur) cls += ` is-current`;
+
+    const mark = st === `correct` ? `✓` : (st === `wrong` ? `×` : ``);
+    return `<button type="button" class="${cls}" onclick="selectQuestion('${q.id}')" aria-label="問題${num} ${q.title}">${num}${mark ? ` ${mark}` : ``}</button>`;
+  }).join(``);
+}
+
+function renderActiveQuestion() {
+  const mount = document.getElementById(`question-mount`);
+  if (!mount) return;
+
+  const list = getFilteredQuestions();
+  if (list.length === 0) {
+    mount.innerHTML = `
+      <div class="inset-panel inset-panel--essay">
+        <h2 class="panel-heading panel-heading--essay">全問正解おめでとうございます！</h2>
+        <p style="margin:0 0 1rem 0;">未解答または不正解の問題は現在ありません。「すべて (14問)」に切り替えて各問の解説を見直すこともできます。</p>
+        <button type="button" class="btn" onclick="setFilter('all')">全14問を表示する</button>
+      </div>`;
+    return;
+  }
+
+  let q = list.find(item => item.id === appState.currentQuestionId);
+  if (!q) {
+    q = list[0];
+    appState.currentQuestionId = q.id;
+  }
+
+  const qGlobalNum = QUESTIONS.findIndex(item => item.id === q.id) + 1;
+  const listIdx = list.findIndex(item => item.id === q.id);
+  const tagClass = q.chapter === `ch1` ? `status-tag--ch1` : `status-tag--ch2`;
+
+  const subqHtml = q.subQuestions.map((sq, idx) => renderSubQuestion(sq, idx)).join(``);
+  const anyChecked = q.subQuestions.some(sq => appState.answers[sq.id] && appState.answers[sq.id].checked);
+
+  const explanationHtml = anyChecked ? `
+    <section class="explanation-stack" aria-label="解説とひっかけ防止アドバイス">
+      <div class="inset-panel">
+        <h3 class="panel-heading">ステップ解説（解き方の手順）</h3>
+        <ol class="step-list">
+          ${q.steps.map((st, sIdx) => `
+            <li class="step-item">
+              <span class="step-badge step-badge--sm">${sIdx + 1}</span>
+              <span>${escapeHtml(st)}</span>
+            </li>
+          `).join(``)}
+        </ol>
+      </div>
+      <div class="inset-panel inset-panel--pitfall">
+        <h3 class="panel-heading panel-heading--pitfall">ひっかけ防止アドバイス</h3>
+        <p style="margin:0;">${escapeHtml(q.pitfall)}</p>
+      </div>
+    </section>
+  ` : `
+    <div class="inset-panel" style="margin-top:var(--space-lg);">
+      <p style="margin:0; color:var(--on-surface-variant); font-size:0.92rem;">
+        設問に解答・判定すると、ここに<strong>「ステップ解説」</strong>と<strong>「ひっかけ防止アドバイス」</strong>が表示されます。
+      </p>
+    </div>
+  `;
+
+  mount.innerHTML = `
+    <div class="q-meta-row">
+      <span class="step-badge">Q${qGlobalNum}</span>
+      <span class="status-tag ${tagClass}">${escapeHtml(q.chapterLabel)}</span>
+      <span class="status-tag">${escapeHtml(q.topic)}</span>
+    </div>
+    <h2 class="q-title">${escapeHtml(q.title)}</h2>
+    <p class="q-stem">${escapeHtml(q.stem)}</p>
+
+    ${buildDiagramHtml(q)}
+
+    <div class="subq-list">
+      ${subqHtml}
+    </div>
+
+    ${explanationHtml}
+
+    <div class="action-row">
+      <button type="button" class="btn btn--secondary" onclick="navigateStep(-1)" ${listIdx <= 0 ? `disabled` : ``}>前の問題へ</button>
+      <button type="button" class="btn" onclick="navigateStep(1)" ${listIdx >= list.length - 1 ? `disabled` : ``}>次の問題へ</button>
+      <span style="font-size:0.88rem; color:var(--on-surface-variant);">表示中の順番：${listIdx + 1} / ${list.length}</span>
+    </div>
+  `;
+}
+
+function renderSubQuestion(sq, idx) {
+  const rec = appState.answers[sq.id] || {};
+  let controlHtml = ``;
+  let feedbackHtml = ``;
+
+  if (sq.type === `choice`) {
+    controlHtml = `
+      <div class="choice-list" role="radiogroup" aria-label="${escapeHtml(sq.prompt)}">
+        ${sq.options.map((opt, cIdx) => {
+          const isSel = rec.checked && rec.value === cIdx;
+          let cls = `choice-label`;
+          if (isSel) {
+            cls += rec.isCorrect ? ` is-correct-choice` : ` is-wrong-choice`;
+          }
+          return `
+            <label class="${cls}">
+              <input type="radio" name="${sq.id}" value="${cIdx}" ${isSel ? `checked` : ``} onchange="handleChoiceSelect('${sq.id}', ${cIdx})">
+              <span>${escapeHtml(opt)}</span>
+            </label>`;
+        }).join(``)}
+      </div>`;
+
+    if (rec.checked) {
+      feedbackHtml = rec.isCorrect
+        ? `<div class="feedback-banner feedback-banner--correct"><p class="feedback-heading feedback-heading--correct">正解！</p><p style="margin:0;">選んだ選択肢「${escapeHtml(sq.options[rec.value])}」は正しいです。</p></div>`
+        : `<div class="feedback-banner feedback-banner--wrong"><p class="feedback-heading feedback-heading--wrong">不正解</p><p style="margin:0;">正しい答えは <strong>${escapeHtml(sq.options[sq.correctIndex])}</strong> です。下のステップ解説で確認しましょう。</p></div>`;
+    }
+  } else if (sq.type === `grid_point`) {
+    controlHtml = `
+      <div class="filter-group" role="group" aria-label="作図点の選択">
+        ${sq.choices.map(pt => {
+          const isSel = rec.checked && rec.value === pt;
+          let cls = `btn btn--secondary`;
+          if (isSel) cls = rec.isCorrect ? `btn btn--active` : `btn btn--danger`;
+          return `<button type="button" class="${cls}" onclick="handleGridPointClick('${sq.id}', '${pt}')">点 ${pt}</button>`;
+        }).join(``)}
+      </div>`;
+
+    if (rec.checked) {
+      feedbackHtml = rec.isCorrect
+        ? `<div class="feedback-banner feedback-banner--correct"><p class="feedback-heading feedback-heading--correct">正解！作図成功</p><p style="margin:0;">点 <strong>${escapeHtml(sq.correctPoint)}</strong> を通る光の道筋がグリッド上に正しく描かれました。</p></div>`
+        : `<div class="feedback-banner feedback-banner--wrong"><p class="feedback-heading feedback-heading--wrong">不正解（選択：点 ${escapeHtml(rec.value)}）</p><p style="margin:0;">正しい作図位置は <strong>点 ${escapeHtml(sq.correctPoint)}</strong> です。図中の補助線を確認しましょう。</p></div>`;
+    }
+  } else if (sq.type === `number`) {
+    const valStr = rec.value !== undefined ? escapeHtml(rec.value) : ``;
+    controlHtml = `
+      <div class="input-row">
+        <div class="field-group">
+          <label for="input-${sq.id}" class="field-label">解答数値（半角数字）</label>
+          <span class="field-hint">${escapeHtml(sq.hint || `数値を入力して判定を押してください`)}</span>
+          <input type="text" inputmode="decimal" class="number-input" id="input-${sq.id}" value="${valStr}" onkeydown="handleNumberKeydown(event, '${sq.id}')">
+        </div>
+        <span class="unit-tag">${escapeHtml(sq.unit || ``)}</span>
+        <button type="button" class="btn" onclick="handleNumberSubmit('${sq.id}')">解答を判定する</button>
+      </div>`;
+
+    if (rec.checked) {
+      if (rec.invalidInput) {
+        feedbackHtml = `<div class="feedback-banner feedback-banner--wrong"><p class="feedback-heading feedback-heading--wrong">入力エラー</p><p style="margin:0;">単位は書かず、半角の数字（例：${sq.answer}）だけを入力してもう一度判定してください。</p></div>`;
+      } else if (rec.isCorrect) {
+        feedbackHtml = `<div class="feedback-banner feedback-banner--correct"><p class="feedback-heading feedback-heading--correct">正解！（${sq.answer} ${escapeHtml(sq.unit || ``)}）</p><p style="margin:0;">計算プロセスもばっちりです。</p></div>`;
+      } else {
+        feedbackHtml = `<div class="feedback-banner feedback-banner--wrong"><p class="feedback-heading feedback-heading--wrong">不正解（あなたの解答：${escapeHtml(rec.value)} ${escapeHtml(sq.unit || ``)}）</p><p style="margin:0;">正解は <strong>${sq.answer} ${escapeHtml(sq.unit || ``)}</strong> です。公式と「往復／片道」「2倍／半分」のひっかけをチェックしましょう。</p></div>`;
+      }
+    }
+  } else if (sq.type === `essay`) {
+    const valStr = rec.value !== undefined ? escapeHtml(rec.value) : ``;
+    controlHtml = `
+      <div class="field-group">
+        <label for="essay-${sq.id}" class="field-label">記述解答欄（自分の言葉でまとめてみよう）</label>
+        <span class="field-hint">必須キーワードの例：${sq.keywords.map(k => `「${escapeHtml(k)}」`).join(`・`)}</span>
+        <textarea class="essay-input" id="essay-${sq.id}" oninput="handleEssayInput('${sq.id}', this.value)">${valStr}</textarea>
+      </div>
+      <div style="margin-top:var(--space-sm);">
+        <button type="button" class="btn" onclick="handleEssayCheck('${sq.id}')">解答例とキーワードを判定</button>
+      </div>`;
+
+    if (rec.checked) {
+      const txt = rec.value || ``;
+      const hitChips = sq.keywords.map(kw => {
+        const hit = txt.includes(kw);
+        return `<span class="kw-chip ${hit ? `is-hit` : ``}">${hit ? `✓ ` : `未：`}${escapeHtml(kw)}</span>`;
+      }).join(``);
+
+      let statusBanner = ``;
+      if (rec.selfScored && rec.isCorrect) {
+        statusBanner = `<div class="feedback-banner feedback-banner--correct"><p class="feedback-heading feedback-heading--correct">正解として記録済み</p><p style="margin:0;">思考・記述問題のポイントをクリアしました。</p></div>`;
+      } else if (rec.selfScored && !rec.isCorrect) {
+        statusBanner = `<div class="feedback-banner feedback-banner--wrong"><p class="feedback-heading feedback-heading--wrong">要復習として記録済み</p><p style="margin:0;">下の模範解答を見直して、もう一度書き直してみましょう。</p></div>`;
+      } else {
+        statusBanner = `<div class="feedback-banner feedback-banner--partial"><p class="feedback-heading feedback-heading--partial">解答例と照らし合わせて自己採点してください</p><p style="margin:0;">キーワード判定を確認し、意味が合っていれば「正解にする」を押してください。</p></div>`;
+      }
+
+      feedbackHtml = `
+        ${statusBanner}
+        <div class="inset-panel inset-panel--essay" style="margin-top:var(--space-md);">
+          <h4 class="panel-heading panel-heading--essay">思考・記述問題の模範解答例</h4>
+          <p style="margin:0 0 var(--space-sm) 0; font-weight:700;">${escapeHtml(sq.sampleAnswer)}</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);"><strong>採点基準：</strong>${escapeHtml(sq.rubric)}</p>
+          <div class="keyword-chips">${hitChips}</div>
+          <div class="essay-selfcheck-row">
+            <button type="button" class="btn ${rec.isCorrect ? `btn--active` : `btn--secondary`}" onclick="handleEssaySelfScore('${sq.id}', true)">ポイントが合っているので「正解」にする</button>
+            <button type="button" class="btn btn--secondary" onclick="handleEssaySelfScore('${sq.id}', false)">もう一度書き直す（要復習）</button>
+          </div>
+        </div>`;
+    }
+  }
+
+  return `
+    <div class="subq-block">
+      <p class="subq-prompt">${escapeHtml(sq.prompt)}</p>
+      ${controlHtml}
+      ${feedbackHtml}
+    </div>`;
+}
+
+function renderAll() {
+  renderKpis();
+  renderNav();
+  renderActiveQuestion();
+}
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = {
+          ...DEFAULT_STATE,
+          ...saved,
+          answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {}
+        };
+      }
+    }
+  } catch (err) {
+    // Fallback to default state
+  }
+
+  updateFilterButtons();
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

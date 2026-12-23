@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="riso">
+  <title>力の世界 演習ラボ｜中学1年理科</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Semantic tokens */
+      --positive: #0d7c59;
+      --positive-bg: #e0f5ec;
+      --warning: #a15200;
+      --warning-bg: #fff4db;
+      --error-bg: #fdeaea;
+      --focus: #006aa8;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Archivo', sans-serif;
+      --font-body: 'Noto Sans JP', 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Riso style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead / Header */
+    .masthead {
+      display: grid;
+      gap: var(--space-md);
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-lg);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .stamp--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+    .stamp--navy {
+      background: var(--on-surface);
+      color: var(--on-primary);
+    }
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Key figure / status strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-note {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .stat-note--ok { color: var(--positive); }
+
+    /* Unit filter bar */
+    .controls-bar {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .unit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .unit-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: 2px 2px 0 var(--outline);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .unit-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+    .unit-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .unit-btn.is-active .unit-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .unit-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover { background: var(--surface-container); }
+    .pill-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn--primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn--primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn--secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+    .btn--ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn--ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn--danger {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Question stepper strip */
+    .stepper-wrap {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stepper-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .stepper-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .legend-dot--correct { background: var(--positive); border-color: var(--positive); }
+    .legend-dot--wrong { background: var(--error); border-color: var(--error); }
+    .legend-dot--current { background: var(--primary-container); }
+    .stepper-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .step-num:hover { transform: translateY(-1px); background: var(--surface-container); }
+    .step-num.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .step-num.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .step-num.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    /* Main workspace layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Collapsible Unit Reference */
+    .unit-guide {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .unit-guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    .unit-guide summary::-webkit-details-marker { display: none; }
+    .unit-guide-body {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .guide-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .guide-item h4 {
+      margin: 0 0 var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .guide-item p, .guide-item ul {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-left: 1.1rem;
+    }
+    .guide-item p { padding-left: 0; }
+
+    /* Ink block (Question Card) */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-md);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-level {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .q-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .q-body-grid--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .q-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .q-prompt {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    .highlight-ink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 4px;
+      font-weight: 700;
+    }
+
+    /* Visual diagram container */
+    .diagram-frame {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+    .diagram-frame svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    /* Data table inside questions */
+    .riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-md) 0;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+    }
+    .riso-table th, .riso-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: center;
+    }
+    .riso-table th {
+      background: var(--surface-container);
+      border-bottom: var(--ink-border);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+    .riso-table tr.row-highlight td {
+      background: var(--surface-container-high);
+      font-weight: 700;
+    }
+
+    /* Choice options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: 2px 2px 0 var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .option-btn.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 3px 3px 0 var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+    .option-btn.is-missed {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      border-style: dashed;
+    }
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.875rem;
+      background: var(--background);
+    }
+
+    /* Numeric / text input questions */
+    .input-group-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+    .field-input:focus-visible {
+      outline: 3px solid var(--focus);
+      box-shadow: var(--offset-sm);
+    }
+    .field-unit {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .inline-error {
+      color: var(--error);
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Interactive Vector Drawer */
+    .drawer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .grid-canvas-wrap {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      position: relative;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .grid-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: crosshair;
+    }
+    .drawer-panel {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .step-indicator {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .step-chip {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-chip.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .step-chip.is-done {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .readout-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      display: grid;
+      gap: 4px;
+    }
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Feedback / Explanation panel */
+    .feedback-panel {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: slideUp var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel--correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 4px 4px 0 var(--positive);
+    }
+    .feedback-panel--wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 4px 4px 0 var(--error);
+    }
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-verdict {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0;
+    }
+    .feedback-verdict--correct { color: var(--positive); }
+    .feedback-verdict--wrong { color: var(--error); }
+    .checklist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .check-badge {
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+    .check-badge--ok { border-color: var(--positive); color: var(--positive); }
+    .check-badge--ng { border-color: var(--error); color: var(--error); }
+    .explain-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .explain-box h4 {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--primary);
+    }
+    .explain-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+    .trap-note {
+      background: var(--surface-container-high);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.875rem;
+    }
+    .trap-note strong { color: var(--tertiary); }
+
+    /* Card footer nav */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+    }
+
+    /* Mastery breakdown section */
+    .mastery-section {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mastery-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mastery-head h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    .mastery-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill-correct {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill-wrong {
+      background: var(--data-2);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Empty state for filtered modes */
+    .empty-card {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Footer source note */
+    .source-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .q-body-grid { grid-template-columns: minmax(0, 1fr); }
+      .drawer-layout { grid-template-columns: minmax(0, 1fr); }
+      .ink-block { padding: var(--space-lg); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .ink-block { padding: var(--space-md); box-shadow: var(--offset-sm-pink); }
+      .stat-tile { box-shadow: 2px 2px 0 var(--secondary); }
+      .stat-tile:nth-child(even) { box-shadow: 2px 2px 0 var(--primary); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="stamp">中学1年理科・単元3 第3章</span>
+        <span class="stamp stamp--yellow" id="save-status">学習記録 自動保存</span>
+      </div>
+      <h1 class="misregister">力の世界 演習ラボ</h1>
+      <p class="lede">
+        「力のはたらき・分類」「力の三要素と作図」「フックの法則」「2力のつり合い」の全16問にチャレンジしよう。
+        答えるとすぐに正誤判定が行われ、テストでつまずきやすいポイントまでくわしく解説が表示されます。
+      </p>
+    </header>
+
+    <!-- Status / Key Figures -->
+    <section class="stats-grid" aria-label="学習状況サマリー">
+      <div class="stat-tile">
+        <span class="stat-label">現在のスコア</span>
+        <span class="stat-value" id="stat-score">0 / 16</span>
+        <span class="stat-note" id="stat-answered">未解答 16問</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">正答率</span>
+        <span class="stat-value" id="stat-rate">--%</span>
+        <span class="stat-note" id="stat-rate-note">まずは1問解いてみよう</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">作図スキル</span>
+        <span class="stat-value" id="stat-draw">0 / 3</span>
+        <span class="stat-note">作用点・向き・大きさ</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">全問制覇まで</span>
+        <span class="stat-value" id="stat-remain">16問</span>
+        <span class="stat-note" id="stat-streak">目標：全単元マスター</span>
+      </div>
+    </section>
+
+    <!-- Unit Filter & Mode Controls -->
+    <section class="controls-bar" aria-label="単元と出題モードの切り替え">
+      <div class="unit-tabs" id="unit-tabs" role="tablist" aria-label="単元フィルター"></div>
+      <div class="sub-controls">
+        <div class="mode-pills" role="group" aria-label="絞り込み">
+          <button type="button" class="pill-btn is-active" id="mode-all" onclick="setFilterMode('all')">すべて表示</button>
+          <button type="button" class="pill-btn" id="mode-unanswered" onclick="setFilterMode('unanswered')">未解答のみ</button>
+          <button type="button" class="pill-btn" id="mode-wrong" onclick="setFilterMode('wrong')">間違えた問題のみ</button>
+        </div>
+        <button type="button" class="btn btn--ghost" id="reset-btn" onclick="handleResetClick(this)">記録をリセット</button>
+      </div>
+    </section>
+
+    <!-- Question Stepper -->
+    <section class="stepper-wrap" aria-label="問題番号ナビゲーション">
+      <div class="stepper-header">
+        <span id="stepper-title">問題一覧（1〜16）</span>
+        <div class="stepper-legend">
+          <span><span class="legend-dot legend-dot--current"></span>表示中</span>
+          <span><span class="legend-dot legend-dot--correct"></span>正解</span>
+          <span><span class="legend-dot legend-dot--wrong"></span>要復習</span>
+        </div>
+      </div>
+      <div class="stepper-grid" id="stepper-grid"></div>
+    </section>
+
+    <!-- Collapsible Quick Reference for Current Unit -->
+    <details class="unit-guide" id="unit-guide">
+      <summary>
+        <span id="guide-summary-title">この単元の要点まとめ（ヒントを確認する）</span>
+        <span class="stamp stamp--navy">開く / 閉じる</span>
+      </summary>
+      <div class="unit-guide-body" id="unit-guide-body"></div>
+    </details>
+
+    <!-- Active Question Workspace -->
+    <section class="workspace-grid" id="workspace" aria-live="polite"></section>
+
+    <!-- Mastery Breakdown -->
+    <section class="mastery-section" aria-label="単元別マスター度">
+      <div class="mastery-head">
+        <h2>単元別の理解度チェック</h2>
+        <button type="button" class="btn btn--secondary" onclick="jumpToNextWeak()">苦手な問題を優先して解く</button>
+      </div>
+      <div class="mastery-bars" id="mastery-bars"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="source-footer">
+      <span>参照資料：中学校学習指導要領（平成29年告示）解説 理科編・年間指導計画作成資料（第1学年）・中学理科の用語集・力の世界演習問題</span>
+      <span>100g の物体にはたらく重力の大きさを 1N として計算しています</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. Curriculum Data (Units & 16 Interactive Questions)
+    // =========================================================
+    const UNITS = [
+      { id: 'all', label: `全単元`, short: `すべて` },
+      { id: 'u1', label: `1. 力のはたらき・分類`, short: `力のはたらき` },
+      { id: 'u2', label: `2. 力の三要素・作図・重さ`, short: `三要素と作図` },
+      { id: 'u3', label: `3. フックの法則・ばね`, short: `フックの法則` },
+      { id: 'u4', label: `4. 2力のつり合い`, short: `2力のつり合い` }
+    ];
+
+    const UNIT_GUIDES = {
+      u1: [
+        {
+          title: `力の3つのはたらき`,
+          items: [
+            `物体の形を変える（ばねをのばす・スポンジを押す）`,
+            `物体の運動のようす（速さや向き）を変える（ボールを打つ・押して動かす）`,
+            `物体を支える（机に本を置く・荷物を持つ）`
+          ]
+        },
+        {
+          title: `ふれあって働く力（接触力）`,
+          items: [
+            `弾性力：変形した物体がもとにもどろうとする力`,
+            `摩擦力：ふれあう面で運動をさまたげる向きに働く力`,
+            `垂直抗力：面が物体に押されたとき垂直上向きに押し返す力`
+          ]
+        },
+        {
+          title: `離れていても働く力（非接触力）`,
+          items: [
+            `重力：地球がその中心に向かって物体を引く力`,
+            `磁力：磁石のN極とS極が引き合ったり反発したりする力`,
+            `電気の力：こすり合わせた物体どうしに働く力`
+          ]
+        }
+      ],
+      u2: [
+        {
+          title: `力の三要素と矢印`,
+          items: [
+            `作用点（力のはたらく点）：矢印の始点「・」`,
+            `力の大きさ：矢印の長さ（単位は N：ニュートン）`,
+            `力の向き：矢印の先端の向き`
+          ]
+        },
+        {
+          title: `作用点のルール`,
+          items: [
+            `重力など離れた力 → 物体の中心（重心）`,
+            `手や糸などでふれあう力 → ふれあっている点（面の中心）`
+          ]
+        },
+        {
+          title: `質量と重さの違い`,
+          items: [
+            `質量（g, kg）：物体そのものの量。上皿てんびんではかり、月面でも変わらない`,
+            `重さ（N）：物体に働く重力の大きさ。ばねばかりではかり、月面では地球の 1/6 になる`,
+            `地球上では質量 100g の物体に約 1N の重力が働く`
+          ]
+        }
+      ],
+      u3: [
+        {
+          title: `フックの法則`,
+          text: `ばねの「のび」は、ばねを引く力の大きさに比例する。力の大きさとばねののびのグラフは「原点(0,0)を通る直線」になる。`
+        },
+        {
+          title: `「のび」と「全長」の区別`,
+          text: `ばねののび(cm) ＝ ばね全体の長さ − もとの長さ（おもりをつるさないときの長さ）。問題文が「のび」を聞いているか「ばねの長さ」を聞いているか必ず確認しよう。`
+        },
+        {
+          title: `測定誤差とグラフ`,
+          text: `実験の測定値にはわずかな誤差が含まれるため、点を折れ線で結ばず、原点を通る全体の真ん中を通る1本の直線を引く。`
+        }
+      ],
+      u4: [
+        {
+          title: `2力がつり合う3条件`,
+          items: [
+            `① 2力の大きさが等しい`,
+            `② 2力の向きが反対である`,
+            `③ 2力が同一直線上にある`
+          ]
+        },
+        {
+          title: `条件が欠けるとどうなる？`,
+          items: [
+            `一直線上にないとき → 物体は回転し、一直線上に並ぶ位置で止まる`,
+            `大きさが等しくないとき → 大きい力の向きに動き出す`
+          ]
+        },
+        {
+          title: `1つの物体に注目！`,
+          text: `つり合いの関係にある2力は、必ず「同じ1つの物体」に働いている。机に本があるとき、「重力（本に働く）」と「垂直抗力（本に働く）」はつり合うが、「本が机を押す力（机に働く）」とはつり合いの関係ではない。`
+        }
+      ]
+    };
+
+    const QUESTIONS = [
+      // --- UNIT 1: 力のはたらき・分類 ---
+      {
+        id: 'q1',
+        unit: 'u1',
+        type: 'single',
+        level: `基礎・知識`,
+        title: `力の3つのはたらき：運動のようすを変える`,
+        prompt: `力には大きく分けて3つのはたらきがあります。次の図 A〜D のうち、<span class="highlight-ink">「物体の運動のようす（速さや向き）を変えるはたらき」</span>の例として最も適切なものはどれですか。`,
+        diagram: 'q1',
+        options: [
+          { key: 'A', label: `A：手でエキスパンダー（ばね）を引きのばす` },
+          { key: 'B', label: `B：飛んできたボールをバットで打ち返す` },
+          { key: 'C', label: `C：天井に電灯がつるしてある` },
+          { key: 'D', label: `D：スポンジを指で押してへこませる` }
+        ],
+        answer: 'B',
+        explain: `力のはたらきは①物体の形を変える、②物体の運動のようす（速さや向き）を変える、③物体を支える、の3つです。ボールをバットで打ち返すと、ボールの飛ぶ速さや向きが変わるため、Bが「運動のようすを変えるはたらき」です。`,
+        trap: `A（ばねがのびる）とD（スポンジがへこむ）は「形を変える」、C（電灯が落ちないようにつるす）は「物体を支える」はたらきです。`
+      },
+      {
+        id: 'q2',
+        unit: 'u1',
+        type: 'multi',
+        level: `基礎・分類`,
+        title: `離れていてもはたらく力を見分けよう`,
+        prompt: `次の6つの力のうち、<span class="highlight-ink">物体どうしが離れていてもはたらく力</span>を<strong>すべて</strong>選んで「判定する」を押してください。（3つあります）`,
+        diagram: 'q2',
+        options: [
+          { key: 'gravity', label: `重力（地球が物体を引く力）` },
+          { key: 'elastic', label: `弾性力（変形したばねがもどろうとする力）` },
+          { key: 'normal', label: `垂直抗力（机の面が物体を押し返す力）` },
+          { key: 'magnetic', label: `磁力（磁石の極どうしに働く力）` },
+          { key: 'friction', label: `摩擦力（ふれあう面で動きをさまたげる力）` },
+          { key: 'electric', label: `電気の力（こすり合わせた物体どうしに働く力）` }
+        ],
+        answer: ['gravity', 'magnetic', 'electric'],
+        explain: `物体どうしが離れていてもはたらく力（非接触力）は、<strong>重力・磁力・電気の力</strong>の3つです。たとえば地球から離れた空中にあるボールにも重力は働き、紙片から離した下じきにも静電気の力が働きます。`,
+        trap: `弾性力・垂直抗力・摩擦力は、物体どうしが「ふれあって」はじめて働く力（接触力）です。`
+      },
+      {
+        id: 'q3',
+        unit: 'u1',
+        type: 'single',
+        level: `基礎・知識`,
+        title: `ふれあってはたらく力：摩擦力と垂直抗力`,
+        prompt: `机の上で筆箱を横に滑らせると、少し動いて止まります。このとき、机と筆箱のふれあう面で<strong>運動をさまたげる向きに働く力 X</strong> と、机の上で静止している筆箱を机の面が<strong>垂直上向きに押し返す力 Y</strong> の組み合わせとして正しいものはどれですか。`,
+        diagram: 'q3',
+        options: [
+          { key: 'A', label: `X：摩擦力　／　Y：垂直抗力` },
+          { key: 'B', label: `X：弾性力　／　Y：垂直抗力` },
+          { key: 'C', label: `X：摩擦力　／　Y：重力` },
+          { key: 'D', label: `X：垂直抗力　／　Y：弾性力` }
+        ],
+        answer: 'A',
+        explain: `ふれあっている面と面の間で物体の運動をさまたげる向きに働く力を<strong>摩擦力</strong>（自転車のブレーキなどに利用）といいます。また、面が物体に押されたとき、その力に逆らって面が垂直上向きに物体を押し返す力を<strong>垂直抗力</strong>といいます。`,
+        trap: `垂直抗力は「机や床がごくわずかにへこんで元にもどろうとする弾性力」によって生じる力ですが、名称としては「垂直抗力」と答えます。`
+      },
+      {
+        id: 'q4',
+        unit: 'u1',
+        type: 'single',
+        level: `思考・ひっかけ防止`,
+        title: `重力の向きを正しく表現すると？`,
+        prompt: `手に持ったボールを静かに離すと、ボールは落下し始めます。このときボールに働いている力と、その「向き」の説明として<strong>テストで正解になる正しい表現</strong>はどれですか。`,
+        diagram: 'q4',
+        options: [
+          { key: 'A', label: `重力がはたらいており、向きは「地球の中心の向き」である。` },
+          { key: 'B', label: `重力がはたらいており、向きは「ただの下向き（地球の裏側でも同じ向き）」である。` },
+          { key: 'C', label: `垂直抗力がはたらいており、向きは「真上の向き」である。` },
+          { key: 'D', label: `空気抵抗による力がはたらいており、向きは「地球の中心の向き」である。` }
+        ],
+        answer: 'A',
+        explain: `地球上にあるすべての物体には「重力」がはたらいており、その向きは地球上のどこにいても常に<strong>「地球の中心の向き」</strong>（鉛直下向き）です。`,
+        trap: `定期テストの記述問題では、単に「下向き」とだけ書くと不正解（または減点）にされることがあります。「地球の中心の向き」と書くクセをつけましょう！`
+      },
+
+      // --- UNIT 2: 力の三要素・作図・重さと質量 ---
+      {
+        id: 'q5',
+        unit: 'u2',
+        type: 'single',
+        level: `基礎・知識`,
+        title: `力の三要素と矢印の読み取り`,
+        prompt: `右の図は、台車を押す力を矢印で表したものです。図の ①（黒丸「・」）、②（矢印の長さ）、③（矢印の向き）は、それぞれ力の何を表していますか。`,
+        diagram: 'q5',
+        options: [
+          { key: 'A', label: `① 作用点　／　② 力の大きさ　／　③ 力の向き` },
+          { key: 'B', label: `① 支点　／　② 力の大きさ　／　③ 力の向き` },
+          { key: 'C', label: `① 作用点　／　② 力の向き　／　③ 力の大きさ` },
+          { key: 'D', label: `① 重心　／　② 力のつり合い　／　③ 力の向き` }
+        ],
+        answer: 'A',
+        explain: `力には<strong>「作用点（力のはたらく点）」「力の大きさ」「力の向き」</strong>の3つの要素があり、これを<strong>力の三要素</strong>といいます。矢印の始点（・）が作用点、矢印の長さが力の大きさ、矢印の先端が力の向きを表します。`,
+        trap: `「支点」「力点」は小学校の「てこの規則性」で習う用語です。中学理科の力の表し方では必ず「作用点」を使います。`
+      },
+      {
+        id: 'q6',
+        unit: 'u2',
+        type: 'numeric',
+        level: `標準・計算`,
+        title: `地球上と月面上での「質量」と「重さ」`,
+        prompt: `地球上で質量 <strong>300g</strong> の物体Aを月面上に持っていったとき、上皿てんびんではかった<strong>質量(g)</strong>と、ばねばかりではかった<strong>重さ(N)</strong>をそれぞれ求めなさい。（地球上では質量100gの物体に1Nの重力が働き、月の重力は地球の 1/6 とします）`,
+        diagram: 'q6',
+        fields: [
+          { id: 'mass', label: `月面上での質量（上皿てんびん）`, unit: `g`, answer: 300, tolerance: 0.01 },
+          { id: 'weight', label: `月面上での重さ（ばねばかり）`, unit: `N`, answer: 0.5, tolerance: 0.01 }
+        ],
+        explain: `<strong>質量</strong>は物体そのものの量なので、地球上でも月面上でも変化しません。上皿てんびんは分銅と同じ重力が両側にかかるため、月面でも <strong>300g</strong> の分銅とつり合います。<br>一方、<strong>重さ</strong>は物体にはたらく重力の大きさ（単位 N）です。地球上で 300g の物体には 300 ÷ 100 ＝ 3N の重力が働くので、月面ではその 1/6 の <strong>3 ÷ 6 ＝ 0.5N</strong> になります。`,
+        trap: `「質量」も月に行くと 1/6（50g）になると勘違いしやすいので要注意！変わるのは「重さ（N）」だけです。`
+      },
+      {
+        id: 'q7',
+        unit: 'u2',
+        type: 'draw',
+        level: `作図演習・技能`,
+        title: `作図①：金属球にはたらく重力`,
+        prompt: `方眼（<strong>1目盛り＝1N</strong>）の図に、空中に落ち始めた<strong>質量 300g の金属球にはたらく重力</strong>を矢印で作図してください。（100gの物体にはたらく重力を1Nとします）`,
+        drawConfig: {
+          scene: 'gravity-ball',
+          cols: 8,
+          rows: 7,
+          scaleN: 1,
+          target: { sx: 4, sy: 2, ex: 4, ey: 5, dirLabel: `真下（地球の中心の向き）`, len: 3, pointName: `球の中心（重心）` }
+        },
+        explain: `① <strong>作用点</strong>：重力は離れていても働く力なので、球全体を代表して<strong>球の中心（重心：x=4, y=2）</strong>を作用点にします。<br>② <strong>向き</strong>：地球の中心の向き（真下）です。<br>③ <strong>大きさ</strong>：質量300gの物体にかかる重力は 3N なので、1目盛り1Nより<strong>下向きに3目盛り分</strong>の矢印を描きます。`,
+        trap: `球の上端や下端に作用点「・」を置かないように！重力など離れて働く力の作用点は物体の中心（重心）です。`
+      },
+      {
+        id: 'q8',
+        unit: 'u2',
+        type: 'draw',
+        level: `作図演習・技能`,
+        title: `作図②：手が物体を支える力`,
+        prompt: `方眼（<strong>1目盛り＝1N</strong>）の図で、手のひらの上に<strong>質量 400g の箱</strong>を乗せて静止させています。<span class="highlight-ink">手が箱を支える力</span>を矢印で作図してください。`,
+        drawConfig: {
+          scene: 'hand-box',
+          cols: 8,
+          rows: 7,
+          scaleN: 1,
+          target: { sx: 4, sy: 5, ex: 4, ey: 1, dirLabel: `真上`, len: 4, pointName: `手と箱が接している面の中心` }
+        },
+        explain: `① <strong>作用点</strong>：手が箱を支える力は「ふれあって働く力」なので、<strong>手と箱が接している面の中心（x=4, y=5）</strong>が作用点になります。<br>② <strong>向き</strong>：箱を落ちないように押し上げて支えているので<strong>真上</strong>です。<br>③ <strong>大きさ</strong>：箱の重さ（400g → 4N）とつり合うため、<strong>上向きに4目盛り分（4N）</strong>になります。`,
+        trap: `箱の中心（x=4, y=4）を作用点にしてしまうミスが非常に多いです！中心は「重力」の作用点、「支える力（垂直抗力）」の作用点は「接している面の中心」です。`
+      },
+      {
+        id: 'q9',
+        unit: 'u2',
+        type: 'draw',
+        level: `作図演習・技能`,
+        title: `作図③：手が糸を左向きに引く力`,
+        prompt: `方眼（<strong>1目盛り＝1N</strong>）の図で、手が糸を<strong>左向きに 2N</strong> の力で引っ張っています。<span class="highlight-ink">手が糸を引く力</span>を矢印で作図してください。`,
+        drawConfig: {
+          scene: 'hand-string',
+          cols: 8,
+          rows: 6,
+          scaleN: 1,
+          target: { sx: 3, sy: 3, ex: 1, ey: 3, dirLabel: `左向き`, len: 2, pointName: `手と糸の接点` }
+        },
+        explain: `① <strong>作用点</strong>：「手が<strong>糸</strong>を引く力」なので、手と糸がふれあっている<strong>接点（x=3, y=3）</strong>が作用点になります。<br>② <strong>向き</strong>：左向きです。<br>③ <strong>大きさ</strong>：2Nなので、<strong>左へ2目盛り分</strong>の矢印を描きます。`,
+        trap: `箱と糸のつなぎ目（x=5, y=3）は「糸が箱を引く力」の作用点です。「何が・何に」力を加えているかを主語で確かめよう！`
+      },
+
+      // --- UNIT 3: フックの法則・ばね ---
+      {
+        id: 'q10',
+        unit: 'u3',
+        type: 'single',
+        level: `基礎・知識`,
+        title: `フックの法則とグラフの形`,
+        prompt: `垂直につるしたばねにおもりをつるし、ばねを引く力の大きさと<strong>「ばねののび」</strong>の関係を調べました。この関係を表すグラフ（ア〜エ）と法則名の組み合わせとして正しいものはどれですか。`,
+        diagram: 'q10',
+        options: [
+          { key: 'A', label: `グラフ ア（原点を通る直線）／ フックの法則` },
+          { key: 'B', label: `グラフ イ（0より上から始まる直線）／ フックの法則` },
+          { key: 'C', label: `グラフ ウ（右上がりの曲線）／ 比例の法則` },
+          { key: 'D', label: `グラフ エ（右下がりの曲線）／ 反比例の法則` }
+        ],
+        answer: 'A',
+        explain: `ばねを引く力の大きさを2倍、3倍、4倍…にすると、ばねののびも2倍、3倍、4倍…になります。つまり「ばねののびは、ばねを引く力の大きさに<strong>比例</strong>する」といえ、グラフは<strong>原点(0, 0)を通る直線</strong>になります。この関係を<strong>フックの法則</strong>といいます。`,
+        trap: `もし縦軸が「ばねののび」ではなく「ばね全体の長さ」だった場合は、0Nのときにもとの長さがあるため、グラフ イのように縦軸の途中から始まります。軸の名前を必ず確認しよう！`
+      },
+      {
+        id: 'q11',
+        unit: 'u3',
+        type: 'numeric',
+        level: `標準・計算`,
+        title: `ばねの「のび」と「全体の長さ」の計算`,
+        prompt: `もとの長さが <strong>20cm</strong> のばねに 30g のおもりを1個つるすと、ばね全体の長さが <strong>24cm</strong> になりました。（100gにはたらく重力を1Nとします）<br>（1）30g のおもりを 2個 つるすと、ばねの<strong>のび</strong>は何cmになりますか。<br>（2）おもりを外して手で下に引くと、ばねの<strong>全体の長さ</strong>が 26cm になりました。手が引いた力は何Nですか。`,
+        diagram: 'q11',
+        fields: [
+          { id: 'ext', label: `（1）おもり2個のときのばねの「のび」`, unit: `cm`, answer: 8, tolerance: 0.01 },
+          { id: 'force', label: `（2）全長26cmのとき手が引いた力`, unit: `N`, answer: 0.45, tolerance: 0.005 }
+        ],
+        explain: `もとの長さが20cm、30g（0.3N）つるしたときの全長が24cmなので、おもり1個での「のび」は 24 − 20 ＝ <strong>4cm</strong> です。<br>（1）おもり2個では力が2倍になるため、のびも2倍の 4 × 2 ＝ <strong>8cm</strong> になります。<br>（2）全長26cmのときの「のび」は 26 − 20 ＝ 6cm です。「0.3N → 4cm」なので、6cmは4cmの 6 ÷ 4 ＝ 1.5倍。よって力も1.5倍の 0.3 × 1.5 ＝ <strong>0.45N</strong> です。`,
+        trap: `（1）で全長（20＋8＝28cm）を答えてしまうミスが多いです！問題文が「のび」を聞いているのか「長さ」を聞いているのか、線を引きながら確認しよう。`
+      },
+      {
+        id: 'q12',
+        unit: 'u3',
+        type: 'numeric',
+        level: `応用・表の読み取り`,
+        title: `表のデータから「もとの長さ」を逆算しよう`,
+        prompt: `ばねにおもりをつるして、おもりの重さ(N)と<strong>ばね全体の長さ(cm)</strong>を調べたところ、下の表のようになりました。<br>（1）このばねの<strong>もとの長さ（0Nのときの長さ）</strong>は何cmですか。<br>（2）このばねを <strong>1.2N</strong> の力で引っ張ると、ばねの長さは何cmになりますか。`,
+        table: {
+          headers: [`おもりの重さ (N)`, `0.2`, `0.4`, `0.6`],
+          rows: [[`ばねの長さ (cm)`, `10.8`, `11.6`, `12.4`]]
+        },
+        fields: [
+          { id: 'base', label: `（1）ばねのもとの長さ`, unit: `cm`, answer: 10, tolerance: 0.01 },
+          { id: 'total', label: `（2）1.2N で引いたときのばねの長さ`, unit: `cm`, answer: 14.8, tolerance: 0.01 }
+        ],
+        explain: `表の差に注目すると、重さが 0.2N 増えるたびにばねの長さは 11.6 − 10.8 ＝ <strong>0.8cm</strong> 長くなっています（つまり 1N で 4cm のびるばねです）。<br>（1）0.2N のときの長さ 10.8cm から、のびた分 0.8cm を引くと、もとの長さは 10.8 − 0.8 ＝ <strong>10cm（10.0cm）</strong>です。<br>（2）1.2N（0.2Nの6倍）で引くと、のびは 0.8 × 6 ＝ 4.8cm。もとの長さ 10cm に足して 10 ＋ 4.8 ＝ <strong>14.8cm</strong> になります。`,
+        trap: `0.2Nのときの「10.8cm」をそのまま6倍（64.8cm）にしてはいけません！比例するのは「全体の長さ」ではなく「のび（0.8cm）」だけです。`
+      },
+      {
+        id: 'q13',
+        unit: 'u3',
+        type: 'single',
+        level: `思考・実験処理`,
+        title: `誤差を含む実験データのグラフの書き方`,
+        prompt: `ばねののびを調べる実験をしたところ、表のように測定値にわずかなばらつきが出ました。この結果から、力の大きさとばねののびの関係を表すグラフをかくとき、正しい方法はどれですか。`,
+        table: {
+          headers: [`力の大きさ (N)`, `0`, `0.2`, `0.4`, `0.6`, `0.8`, `1.0`],
+          rows: [[`ばねののび (cm)`, `0`, `0.9`, `2.1`, `3.1`, `4.0`, `4.9`]]
+        },
+        options: [
+          { key: 'A', label: `定規を使って、となり合う測定点どうしを折れ線で1つずつ結ぶ。` },
+          { key: 'B', label: `原点(0, 0)を通り、すべての測定点の近く（真ん中あたり）を通る1本の直線を引く。` },
+          { key: 'C', label: `最初の点(0, 0)と最後の点(1.0, 4.9)の2点だけを通るように直線を引く。` },
+          { key: 'D', label: `直線から少しでも外れた測定点の記録は、すべて消去してからかく。` }
+        ],
+        answer: 'B',
+        explain: `実際の実験の測定値には必ず「誤差」が含まれるため、点が一直線にぴったり並ばないことがあります。そのようなときは折れ線で結ぶのではなく、全体の規則性（比例）が読み取れるように、<strong>原点を通って各点のまん中あたりを通る1本の直線</strong>を引きます。`,
+        trap: `「最後の点だけと結ぶ」「外れた点を消す」のは科学的な処理として正しくありません。すべての測定点を参考にバランスよく1本の直線を引きます。`
+      },
+
+      // --- UNIT 4: 2力のつり合い ---
+      {
+        id: 'q14',
+        unit: 'u4',
+        type: 'single',
+        level: `基礎・判断`,
+        title: `2力がつり合う3つの条件`,
+        prompt: `次の図 A〜D は、1つの物体に2つの力が働いているようすを表しています。<strong>2つの力がつり合っているもの</strong>はどれですか。`,
+        diagram: 'q14',
+        options: [
+          { key: 'A', label: `A：大きさが同じで向きが反対だが、一直線上にない` },
+          { key: 'B', label: `B：一直線上で向きが反対だが、右向きの力の方が大きい` },
+          { key: 'C', label: `C：大きさが同じだが、向きが反対ではない（斜め向き）` },
+          { key: 'D', label: `D：大きさが等しく、向きが反対で、一直線上にある` }
+        ],
+        answer: 'D',
+        explain: `1つの物体にはたらく2力がつり合うための3条件は、<strong>①大きさが等しい、②向きが反対である、③同一直線上にある</strong>、の3つです。すべてを満たしているのは <strong>D</strong> です。`,
+        trap: `Aは「一直線上にない」ため回転し、Bは「大きさが等しくない」ため右に動き出し、Cは「向きが反対でない」ため斜め上に動きます。1つでも欠けるとつり合いません！`
+      },
+      {
+        id: 'q15',
+        unit: 'u4',
+        type: 'single',
+        level: `標準・思考`,
+        title: `一直線上にない2力と厚紙の回転`,
+        prompt: `図のように、軽い厚紙の2か所にばねばかりをつけ、互いに平行で反対向きにどちらも <strong>5N</strong> の力で引いて手を離しました。厚紙はこのあとどのように動き、静止したときばねばかりはそれぞれ何Nを示しますか。`,
+        diagram: 'q15',
+        options: [
+          { key: 'A', label: `時計回りに回転し、一直線上になった位置で止まる。どちらも 5N を示す。` },
+          { key: 'B', label: `反時計回りに回転し、一直線上になった位置で止まる。どちらも 5N を示す。` },
+          { key: 'C', label: `回転せずにその場で静止する。ばねばかりは合わせて 10N を示す。` },
+          { key: 'D', label: `反時計回りに回転し続け、静止することはない。` }
+        ],
+        answer: 'B',
+        explain: `最初、2つの力は大きさが等しく（5N）向きも反対ですが、<strong>一直線上にない</strong>ためつり合っていません。厚紙の右上が右へ、左下が左へ引かれるので、厚紙は<strong>反時計回り</strong>に回転し、2本の糸が<strong>一直線上</strong>に並んだところでつり合って静止します。静止したとき、2力の大きさは等しいので両方とも <strong>5N</strong> を示します。`,
+        trap: `「5N＋5N＝10Nになる」と誤解しやすいですが、つり合っているとき2つのばねばかりはそれぞれ同じ大きさ（5N）を示します。`
+      },
+      {
+        id: 'q16',
+        unit: 'u4',
+        type: 'single',
+        level: `思考・入試定番`,
+        title: `どの2力がつり合っているか？（本の例）`,
+        prompt: `机の上に本が1冊置いてあり、静止しています。図の矢印 A〜C のうち、<span class="highlight-ink">つり合いの関係にある2つの力</span>の組み合わせはどれですか。`,
+        diagram: 'q16',
+        options: [
+          { key: 'A', label: `A（本にはたらく重力）と B（机が本を押し返す垂直抗力）` },
+          { key: 'B', label: `B（机が本を押し返す垂直抗力）と C（本が机を押す力）` },
+          { key: 'C', label: `A（本にはたらく重力）と C（本が机を押す力）` },
+          { key: 'D', label: `A・B・C の3つの力すべてがつり合っている` }
+        ],
+        answer: 'A',
+        explain: `力のつり合いは、必ず<strong>「1つの物体にはたらく2つの力」</strong>で考えます。<br>A（地球が<strong>本</strong>を引く重力）と B（机が<strong>本</strong>を押し返す垂直抗力）は、どちらも<strong>「本」という1つの物体</strong>にはたらいており、一直線上・反対向き・同じ大きさなのでつり合いの関係にあります。`,
+        trap: `テストで最頻出のひっかけ問題です！BとCも「一直線上・反対向き・同じ大きさ」に見えますが、Bは「本」に働く力、Cは「机」に働く力と<strong>別の物体</strong>に働いているため、つり合いではありません（中3で習う作用・反作用の関係です）。`
+      }
+    ];
+
+    // =========================================================
+    // 2. Application State & Persistence (notebookAppApi)
+    // =========================================================
+    let appState = {
+      activeUnit: 'all',
+      filterMode: 'all',
+      currentQuestionId: 'q1',
+      answers: {}, // { qId: { submitted: true, isCorrect: bool, userChoice: ..., drawChecks: {...} } }
+      drafts: {}   // temporary selections before pressing Submit (multi / numeric / draw)
+    };
+
+    let drawStepMode = 'start'; // 'start' | 'end'
+    let validationErrorMsg = '';
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeUnit) appState.activeUnit = saved.activeUnit;
+            if (saved.filterMode) appState.filterMode = saved.filterMode;
+            if (saved.currentQuestionId) appState.currentQuestionId = saved.currentQuestionId;
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+          }
+        }
+      } catch (err) {
+        updateSaveStatus(`ローカル実行中`);
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            activeUnit: appState.activeUnit,
+            filterMode: appState.filterMode,
+            currentQuestionId: appState.currentQuestionId,
+            answers: appState.answers
+          });
+          updateSaveStatus(`保存しました`);
+        }
+      } catch (err) {
+        updateSaveStatus(`保存エラー`);
+      }
+    }
+
+    function updateSaveStatus(text) {
+      const el = document.getElementById('save-status');
+      if (el) el.textContent = text;
+    }
+
+    // =========================================================
+    // 3. Filtering & Navigation Helpers (Hoisted functions)
+    // =========================================================
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(function (q) {
+        if (appState.activeUnit !== 'all' && q.unit !== appState.activeUnit) return false;
+        const ans = appState.answers[q.id];
+        if (appState.filterMode === 'unanswered') return !ans;
+        if (appState.filterMode === 'wrong') return ans && !ans.isCorrect;
+        return true;
+      });
+    }
+
+    function ensureValidCurrentQuestion() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return null;
+      const found = list.find(function (q) { return q.id === appState.currentQuestionId; });
+      if (found) return found;
+      appState.currentQuestionId = list[0].id;
+      return list[0];
+    }
+
+    function selectUnit(unitId) {
+      appState.activeUnit = unitId;
+      validationErrorMsg = '';
+      const list = getFilteredQuestions();
+      if (list.length > 0) {
+        appState.currentQuestionId = list[0].id;
+      }
+      drawStepMode = 'start';
+      renderAll();
+      persistState();
+    }
+
+    function setFilterMode(mode) {
+      appState.filterMode = mode;
+      validationErrorMsg = '';
+      const list = getFilteredQuestions();
+      if (list.length > 0 && !list.some(function (q) { return q.id === appState.currentQuestionId; })) {
+        appState.currentQuestionId = list[0].id;
+      }
+      drawStepMode = 'start';
+      renderAll();
+      persistState();
+    }
+
+    function goToQuestion(qId) {
+      appState.currentQuestionId = qId;
+      validationErrorMsg = '';
+      drawStepMode = 'start';
+      renderAll();
+      persistState();
+    }
+
+    function goRelative(delta) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      const idx = list.findIndex(function (q) { return q.id === appState.currentQuestionId; });
+      const nextIdx = (idx + delta + list.length) % list.length;
+      goToQuestion(list[nextIdx].id);
+    }
+
+    function jumpToNextWeak() {
+      const wrongQ = QUESTIONS.find(function (q) {
+        const a = appState.answers[q.id];
+        return a && !a.isCorrect;
+      });
+      if (wrongQ) {
+        appState.activeUnit = 'all';
+        appState.filterMode = 'wrong';
+        appState.currentQuestionId = wrongQ.id;
+        renderAll();
+        persistState();
+        return;
+      }
+      const unansQ = QUESTIONS.find(function (q) { return !appState.answers[q.id]; });
+      if (unansQ) {
+        appState.activeUnit = 'all';
+        appState.filterMode = 'unanswered';
+        appState.currentQuestionId = unansQ.id;
+        renderAll();
+        persistState();
+        return;
+      }
+      appState.activeUnit = 'all';
+      appState.filterMode = 'all';
+      appState.currentQuestionId = QUESTIONS[0].id;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn--danger');
+        btn.textContent = `もう一度押すと全記録を消去`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn--danger');
+            btn.textContent = `記録をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn--danger');
+      btn.textContent = `記録をリセット`;
+      appState.answers = {};
+      appState.drafts = {};
+      appState.activeUnit = 'all';
+      appState.filterMode = 'all';
+      appState.currentQuestionId = QUESTIONS[0].id;
+      validationErrorMsg = '';
+      drawStepMode = 'start';
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================
+    // 4. Answer Handlers (Immediate Grading & Feedback)
+    // =========================================================
+    function answerSingle(qId, choiceKey) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const isCorrect = choiceKey === q.answer;
+      appState.answers[qId] = {
+        submitted: true,
+        isCorrect: isCorrect,
+        userChoice: choiceKey
+      };
+      validationErrorMsg = '';
+      renderAll();
+      persistState();
+    }
+
+    function toggleMultiOption(qId, key) {
+      if (appState.answers[qId]) return;
+      if (!Array.isArray(appState.drafts[qId])) {
+        appState.drafts[qId] = [];
+      }
+      const arr = appState.drafts[qId];
+      const idx = arr.indexOf(key);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+      } else {
+        arr.push(key);
+      }
+      validationErrorMsg = '';
+      renderWorkspace();
+    }
+
+    function submitMulti(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const chosen = Array.isArray(appState.drafts[qId]) ? appState.drafts[qId].slice().sort() : [];
+      if (chosen.length === 0) {
+        validationErrorMsg = `少なくとも1つ以上えらんでから「判定する」を押してください。`;
+        renderWorkspace();
+        return;
+      }
+      const target = q.answer.slice().sort();
+      const isCorrect = chosen.length === target.length && chosen.every(function (v, i) { return v === target[i]; });
+      appState.answers[qId] = {
+        submitted: true,
+        isCorrect: isCorrect,
+        userChoice: chosen
+      };
+      validationErrorMsg = '';
+      renderAll();
+      persistState();
+    }
+
+    function normalizeNumberInput(raw) {
+      if (typeof raw !== 'string') return NaN;
+      const half = raw
+        .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+        .replace(/．/g, '.')
+        .replace(/ー|−/g, '-')
+        .trim();
+      if (half === '') return NaN;
+      return Number(half);
+    }
+
+    function submitNumeric(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const values = {};
+      let missing = false;
+      let invalid = false;
+
+      q.fields.forEach(function (f) {
+        const input = document.getElementById(`num-${qId}-${f.id}`);
+        const raw = input ? input.value : '';
+        if (raw.trim() === '') {
+          missing = true;
+          return;
+        }
+        const num = normalizeNumberInput(raw);
+        if (Number.isNaN(num)) {
+          invalid = true;
+          return;
+        }
+        values[f.id] = num;
+      });
+
+      if (missing) {
+        validationErrorMsg = `すべての入力欄に数値を入力してください。`;
+        renderWorkspace();
+        return;
+      }
+      if (invalid) {
+        validationErrorMsg = `半角の数字（小数も可）で入力してください。`;
+        renderWorkspace();
+        return;
+      }
+
+      const fieldResults = {};
+      let allCorrect = true;
+      q.fields.forEach(function (f) {
+        const diff = Math.abs(values[f.id] - f.answer);
+        const ok = diff <= f.tolerance;
+        fieldResults[f.id] = ok;
+        if (!ok) allCorrect = false;
+      });
+
+      appState.answers[qId] = {
+        submitted: true,
+        isCorrect: allCorrect,
+        userChoice: values,
+        fieldResults: fieldResults
+      };
+      validationErrorMsg = '';
+      renderAll();
+      persistState();
+    }
+
+    function handleNumericKeydown(event, qId) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitNumeric(qId);
+      }
+    }
+
+    // --- Interactive Vector Drawing Handlers ---
+    function setDrawMode(mode) {
+      drawStepMode = mode;
+      renderWorkspace();
+    }
+
+    function clearDrawDraft(qId) {
+      delete appState.drafts[qId];
+      drawStepMode = 'start';
+      validationErrorMsg = '';
+      renderWorkspace();
+    }
+
+    function handleGridClick(event, qId) {
+      if (appState.answers[qId]) return;
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      const svg = document.getElementById(`draw-svg-${qId}`);
+      if (!q || !svg) return;
+
+      const rect = svg.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const cfg = q.drawConfig;
+      const pad = 40;
+      const cell = 44;
+      const vbW = pad * 2 + cfg.cols * cell;
+      const vbH = pad * 2 + cfg.rows * cell;
+
+      const svgX = ((event.clientX - rect.left) / rect.width) * vbW;
+      const svgY = ((event.clientY - rect.top) / rect.height) * vbH;
+
+      let gx = Math.round((svgX - pad) / cell);
+      let gy = Math.round((svgY - pad) / cell);
+      gx = Math.max(0, Math.min(cfg.cols, gx));
+      gy = Math.max(0, Math.min(cfg.rows, gy));
+
+      if (!appState.drafts[qId]) {
+        appState.drafts[qId] = { start: null, end: null };
+      }
+      const draft = appState.drafts[qId];
+
+      if (drawStepMode === 'start' || !draft.start) {
+        draft.start = { x: gx, y: gy };
+        if (draft.end && draft.end.x === gx && draft.end.y === gy) {
+          draft.end = null;
+        }
+        drawStepMode = 'end';
+      } else {
+        if (gx === draft.start.x && gy === draft.start.y) {
+          validationErrorMsg = `矢印の先は、作用点と異なるマス目をクリックしてください。`;
+          renderWorkspace();
+          return;
+        }
+        draft.end = { x: gx, y: gy };
+      }
+      validationErrorMsg = '';
+      renderWorkspace();
+    }
+
+    function submitDraw(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const draft = appState.drafts[qId];
+      if (!draft || !draft.start || !draft.end) {
+        validationErrorMsg = `まず「1. 作用点」をおき、つぎに「2. 矢印の先」をクリックして作図を完成させましょう。`;
+        renderWorkspace();
+        return;
+      }
+
+      const t = q.drawConfig.target;
+      const dx = draft.end.x - draft.start.x;
+      const dy = draft.end.y - draft.start.y;
+      const tdx = t.ex - t.sx;
+      const tdy = t.ey - t.sy;
+
+      const userLen = Math.hypot(dx, dy);
+      const targetLen = Math.hypot(tdx, tdy);
+
+      const pointOk = draft.start.x === t.sx && draft.start.y === t.sy;
+      // Same direction check using normalized dot product
+      const dot = (dx * tdx + dy * tdy) / (userLen * targetLen);
+      const dirOk = userLen > 0 && dot > 0.999;
+      const lenOk = Math.abs(userLen - targetLen) < 0.01;
+
+      const isCorrect = pointOk && dirOk && lenOk;
+
+      appState.answers[qId] = {
+        submitted: true,
+        isCorrect: isCorrect,
+        userChoice: { start: { x: draft.start.x, y: draft.start.y }, end: { x: draft.end.x, y: draft.end.y } },
+        drawChecks: { pointOk: pointOk, dirOk: dirOk, lenOk: lenOk }
+      };
+      validationErrorMsg = '';
+      renderAll();
+      persistState();
+    }
+
+    function retryQuestion(qId) {
+      delete appState.answers[qId];
+      delete appState.drafts[qId];
+      drawStepMode = 'start';
+      validationErrorMsg = '';
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================
+    // 5. Inline SVG Diagrams for Questions
+    // =========================================================
+    function buildQuestionDiagram(q) {
+      const d = q.diagram;
+      if (d === 'q1') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 360 220" aria-hidden="true">
+              <!-- A: Expander -->
+              <rect x="8" y="8" width="164" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="18" y="28" font-size="13" font-weight="800" fill="var(--primary)">A</text>
+              <path d="M 38 58 L 54 58 M 54 48 L 62 68 L 70 48 L 78 68 L 86 48 L 94 68 L 102 48 L 110 68 L 118 58 L 138 58" fill="none" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <path d="M 36 58 L 22 58 M 28 52 L 22 58 L 28 64" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <path d="M 140 58 L 154 58 M 148 52 L 154 58 L 148 64" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <text x="90" y="92" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ばねを引く</text>
+
+              <!-- B: Bat & Ball -->
+              <rect x="188" y="8" width="164" height="96" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="198" y="28" font-size="13" font-weight="800" fill="var(--primary)">B</text>
+              <path d="M 225 76 L 265 36" stroke="var(--on-surface)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="284" cy="48" r="10" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 332 42 L 298 46" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M 294 52 L 336 68 M 328 60 L 336 68 L 325 70" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <text x="270" y="92" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ボールを打ち返す</text>
+
+              <!-- C: Hanging lamp -->
+              <rect x="8" y="116" width="164" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="18" y="136" font-size="13" font-weight="800" fill="var(--primary)">C</text>
+              <line x1="40" y1="128" x2="140" y2="128" stroke="var(--on-surface)" stroke-width="3"/>
+              <line x1="90" y1="128" x2="90" y2="154" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 70 172 L 110 172 L 100 154 L 80 154 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="90" y="198" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">天井につるす</text>
+
+              <!-- D: Sponge -->
+              <rect x="188" y="116" width="164" height="96" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="198" y="136" font-size="13" font-weight="800" fill="var(--primary)">D</text>
+              <path d="M 232 184 L 308 184 L 308 164 Q 270 175 232 164 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 270 132 L 270 160 M 264 152 L 270 160 L 276 152" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <text x="270" y="200" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">スポンジを押す</text>
+            </svg>
+            <span class="diagram-caption">図：日常生活での力の例 A〜D</span>
+          </div>
+        `;
+      }
+      if (d === 'q2') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 170" aria-hidden="true">
+              <circle cx="70" cy="108" r="40" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="70" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">地球</text>
+              <circle cx="70" cy="36" r="10" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 70 48 L 70 64 M 65 58 L 70 64 L 75 58" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+
+              <rect x="145" y="42" width="38" height="22" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="164" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">N</text>
+              <rect x="197" y="42" width="38" height="22" fill="var(--data-1)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="216" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">S</text>
+              <text x="190" y="92" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">引き合う・反発</text>
+
+              <rect x="262" y="28" width="56" height="12" rx="4" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <polygon points="274,64 286,58 282,72" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <polygon points="298,60 310,66 300,74" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="290" y="92" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">下じきと紙片</text>
+              <text x="170" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">ヒント：ふれあっていないのに動くのはどれ？</text>
+            </svg>
+            <span class="diagram-caption">図：離れた物体どうしに働く力</span>
+          </div>
+        `;
+      }
+      if (d === 'q3') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 160" aria-hidden="true">
+              <line x1="20" y1="120" x2="320" y2="120" stroke="var(--on-surface)" stroke-width="3"/>
+              <rect x="115" y="76" width="90" height="44" rx="4" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="160" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">筆箱</text>
+              <!-- Motion arrow -->
+              <path d="M 218 92 L 270 92 M 262 86 L 270 92 L 262 98" fill="none" stroke="var(--data-context)" stroke-width="2.5"/>
+              <text x="248" y="80" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">動く向き</text>
+              <!-- Force X -->
+              <path d="M 140 116 L 68 116 M 76 110 L 68 116 L 76 122" fill="none" stroke="var(--data-2)" stroke-width="3"/>
+              <text x="86" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-2)">力 X</text>
+              <!-- Force Y -->
+              <path d="M 160 120 L 160 40 M 154 48 L 160 40 L 166 48" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="192" y="54" font-size="12" font-weight="800" fill="var(--data-1)">力 Y</text>
+            </svg>
+            <span class="diagram-caption">図：机の上で動く筆箱にはたらく力 X・Y</span>
+          </div>
+        `;
+      }
+      if (d === 'q4') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 320 180" aria-hidden="true">
+              <circle cx="160" cy="145" r="78" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="160" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">地球</text>
+              <circle cx="160" cy="158" r="4" fill="var(--on-surface)"/>
+              <text x="160" y="174" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">地球の中心</text>
+              <circle cx="160" cy="30" r="12" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 160 30 L 160 66 M 154 58 L 160 66 L 166 58" fill="none" stroke="var(--data-2)" stroke-width="3"/>
+            </svg>
+            <span class="diagram-caption">図：落下するボールと地球</span>
+          </div>
+        `;
+      }
+      if (d === 'q5') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 160" aria-hidden="true">
+              <line x1="20" y1="126" x2="320" y2="126" stroke="var(--on-surface)" stroke-width="3"/>
+              <rect x="170" y="64" width="90" height="46" rx="4" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <circle cx="190" cy="118" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <circle cx="240" cy="118" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <!-- Vector -->
+              <circle cx="170" cy="87" r="5" fill="var(--data-2)"/>
+              <line x1="170" y1="87" x2="70" y2="87" stroke="var(--data-2)" stroke-width="3.5"/>
+              <polygon points="64,87 76,80 76,94" fill="var(--data-2)"/>
+              <text x="170" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="var(--primary)">① 点</text>
+              <path d="M 70 105 L 170 105" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text x="120" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">② 長さ</text>
+              <text x="50" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">③ 矢印の先</text>
+            </svg>
+            <span class="diagram-caption">図：力を表す矢印の3つの要素</span>
+          </div>
+        `;
+      }
+      if (d === 'q6') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 160" aria-hidden="true">
+              <!-- Earth -->
+              <circle cx="85" cy="95" r="46" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="85" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">地球上</text>
+              <text x="85" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">300g → 3N</text>
+              <!-- Arrow -->
+              <path d="M 146 95 L 192 95 M 184 89 L 192 95 L 184 101" fill="none" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <!-- Moon -->
+              <circle cx="252" cy="95" r="34" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="252" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">月面上</text>
+              <text x="252" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">重力は 1/6</text>
+            </svg>
+            <span class="diagram-caption">図：物体Aを地球から月面へ運ぶ</span>
+          </div>
+        `;
+      }
+      if (d === 'q10') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 220" aria-hidden="true">
+              <!-- Graph A -->
+              <g transform="translate(12,10)">
+                <rect width="150" height="94" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="10" y="20" font-size="13" font-weight="800" fill="var(--primary)">ア</text>
+                <polyline points="32,16 32,72 132,72" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+                <line x1="32" y1="72" x2="122" y2="20" stroke="var(--data-1)" stroke-width="3"/>
+                <text x="82" y="86" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">力の大きさ(N)</text>
+              </g>
+              <!-- Graph B -->
+              <g transform="translate(178,10)">
+                <rect width="150" height="94" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="10" y="20" font-size="13" font-weight="800" fill="var(--primary)">イ</text>
+                <polyline points="32,16 32,72 132,72" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+                <line x1="32" y1="52" x2="122" y2="18" stroke="var(--data-2)" stroke-width="3"/>
+                <text x="82" y="86" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">力の大きさ(N)</text>
+              </g>
+              <!-- Graph C -->
+              <g transform="translate(12,116)">
+                <rect width="150" height="94" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="10" y="20" font-size="13" font-weight="800" fill="var(--primary)">ウ</text>
+                <polyline points="32,16 32,72 132,72" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M 32 72 Q 90 66 122 20" fill="none" stroke="var(--data-3)" stroke-width="3"/>
+                <text x="82" y="86" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">力の大きさ(N)</text>
+              </g>
+              <!-- Graph D -->
+              <g transform="translate(178,116)">
+                <rect width="150" height="94" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="10" y="20" font-size="13" font-weight="800" fill="var(--primary)">エ</text>
+                <polyline points="32,16 32,72 132,72" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M 42 20 Q 52 60 122 66" fill="none" stroke="var(--data-4)" stroke-width="3"/>
+                <text x="82" y="86" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">力の大きさ(N)</text>
+              </g>
+            </svg>
+            <span class="diagram-caption">図：縦軸が「ばねののび(cm)」、横軸が「力の大きさ(N)」</span>
+          </div>
+        `;
+      }
+      if (d === 'q11') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 180" aria-hidden="true">
+              <!-- Natural -->
+              <line x1="30" y1="20" x2="310" y2="20" stroke="var(--on-surface)" stroke-width="3"/>
+              <path d="M 80 20 L 80 34 L 72 38 L 88 44 L 72 50 L 88 56 L 72 62 L 88 68 L 80 72 L 80 86" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="80" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">おもりなし</text>
+              <text x="80" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">20 cm</text>
+
+              <!-- 1 weight -->
+              <path d="M 180 20 L 180 34 L 172 40 L 188 48 L 172 56 L 188 64 L 172 72 L 188 80 L 180 86 L 180 104" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <rect x="166" y="104" width="28" height="22" rx="3" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="180" y="119" text-anchor="middle" font-size="10" font-weight="700">30g</text>
+              <text x="180" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">おもり1個</text>
+              <text x="180" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-2)">24 cm</text>
+
+              <!-- Hand pull -->
+              <path d="M 275 20 L 275 34 L 267 42 L 283 52 L 267 62 L 283 72 L 267 82 L 283 92 L 275 100 L 275 122" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 275 122 L 275 142 M 269 135 L 275 142 L 281 135" fill="none" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="275" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-1)">手で引くと 26 cm</text>
+            </svg>
+            <span class="diagram-caption">図：ばね全体の長さの変化</span>
+          </div>
+        `;
+      }
+      if (d === 'q14') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 200" aria-hidden="true">
+              <!-- A -->
+              <rect x="8" y="8" width="158" height="88" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="16" y="24" font-size="12" font-weight="800" fill="var(--primary)">A</text>
+              <rect x="58" y="34" width="58" height="36" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 58 42 L 24 42 M 31 37 L 24 42 L 31 47" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <path d="M 116 62 L 150 62 M 143 57 L 150 62 L 143 67" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+              <!-- B -->
+              <rect x="174" y="8" width="158" height="88" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="182" y="24" font-size="12" font-weight="800" fill="var(--primary)">B</text>
+              <rect x="220" y="34" width="54" height="36" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 220 52 L 194 52 M 201 47 L 194 52 L 201 57" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <path d="M 274 52 L 324 52 M 317 47 L 324 52 L 317 57" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+              <!-- C -->
+              <rect x="8" y="104" width="158" height="88" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="16" y="120" font-size="12" font-weight="800" fill="var(--primary)">C</text>
+              <rect x="58" y="132" width="58" height="36" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 58 144 L 30 124 M 34 132 L 30 124 L 39 124" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <path d="M 116 144 L 144 124 M 135 124 L 144 124 L 140 132" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+              <!-- D -->
+              <rect x="174" y="104" width="158" height="88" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="182" y="120" font-size="12" font-weight="800" fill="var(--primary)">D</text>
+              <rect x="224" y="132" width="58" height="36" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M 224 150 L 188 150 M 195 145 L 188 150 L 195 155" fill="none" stroke="var(--data-2)" stroke-width="2.5"/>
+              <path d="M 282 150 L 318 150 M 311 145 L 318 150 L 311 155" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+            </svg>
+            <span class="diagram-caption">図：1つの物体に2つの力が働いているようす</span>
+          </div>
+        `;
+      }
+      if (d === 'q15') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 160" aria-hidden="true">
+              <rect x="115" y="42" width="110" height="76" rx="4" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="170" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">軽い厚紙</text>
+              <!-- Top-right pull -->
+              <circle cx="212" cy="54" r="4" fill="var(--on-surface)"/>
+              <line x1="212" y1="54" x2="296" y2="54" stroke="var(--data-1)" stroke-width="3"/>
+              <polygon points="304,54 292,48 292,60" fill="var(--data-1)"/>
+              <text x="268" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-1)">5 N</text>
+              <!-- Bottom-left pull -->
+              <circle cx="128" cy="106" r="4" fill="var(--on-surface)"/>
+              <line x1="128" y1="106" x2="44" y2="106" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="36,106 48,100 48,112" fill="var(--data-2)"/>
+              <text x="72" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="var(--data-2)">5 N</text>
+            </svg>
+            <span class="diagram-caption">図：平行で反対向きの5Nの力で引かれた厚紙</span>
+          </div>
+        `;
+      }
+      if (d === 'q16') {
+        return `
+          <div class="diagram-frame">
+            <svg viewBox="0 0 340 190" aria-hidden="true">
+              <!-- Desk -->
+              <rect x="24" y="106" width="292" height="18" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="58" y="120" font-size="11" font-weight="700" fill="var(--on-surface)">机</text>
+              <!-- Book -->
+              <rect x="112" y="70" width="116" height="36" rx="2" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="140" y="92" font-size="12" font-weight="800" fill="var(--on-surface)">本</text>
+              <!-- Arrow A (gravity on book) -->
+              <circle cx="170" cy="88" r="4" fill="var(--data-1)"/>
+              <line x1="170" y1="88" x2="170" y2="162" stroke="var(--data-1)" stroke-width="3"/>
+              <polygon points="170,170 164,158 176,158" fill="var(--data-1)"/>
+              <text x="150" y="162" font-size="13" font-weight="800" fill="var(--data-1)">A</text>
+              <!-- Arrow B (normal force on book, slightly offset for visibility) -->
+              <circle cx="188" cy="106" r="4" fill="var(--positive)"/>
+              <line x1="188" y1="106" x2="188" y2="30" stroke="var(--positive)" stroke-width="3"/>
+              <polygon points="188,22 182,34 194,34" fill="var(--positive)"/>
+              <text x="202" y="38" font-size="13" font-weight="800" fill="var(--positive)">B</text>
+              <!-- Arrow C (book pushing desk) -->
+              <circle cx="206" cy="106" r="4" fill="var(--data-2)"/>
+              <line x1="206" y1="106" x2="206" y2="162" stroke="var(--data-2)" stroke-width="3"/>
+              <polygon points="206,170 200,158 212,158" fill="var(--data-2)"/>
+              <text x="220" y="162" font-size="13" font-weight="800" fill="var(--data-2)">C</text>
+            </svg>
+            <span class="diagram-caption">図：見やすくするため B と C は横に少しずらして描いています</span>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // =========================================================
+    // 6. Interactive Grid SVG Builder (for Draw Questions)
+    // =========================================================
+    function buildDrawGridSvg(q, draft, ans) {
+      const cfg = q.drawConfig;
+      const pad = 40;
+      const cell = 44;
+      const vbW = pad * 2 + cfg.cols * cell;
+      const vbH = pad * 2 + cfg.rows * cell;
+
+      let gridLines = '';
+      for (let c = 0; c <= cfg.cols; c++) {
+        const x = pad + c * cell;
+        gridLines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${pad + cfg.rows * cell}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      }
+      for (let r = 0; r <= cfg.rows; r++) {
+        const y = pad + r * cell;
+        gridLines += `<line x1="${pad}" y1="${y}" x2="${pad + cfg.cols * cell}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1"/>`;
+      }
+
+      // Scale bar
+      const scaleBar = `
+        <line x1="${pad}" y1="18" x2="${pad + cell}" y2="18" stroke="var(--on-surface)" stroke-width="2.5"/>
+        <line x1="${pad}" y1="13" x2="${pad}" y2="23" stroke="var(--on-surface)" stroke-width="2"/>
+        <line x1="${pad + cell}" y1="13" x2="${pad + cell}" y2="23" stroke="var(--on-surface)" stroke-width="2"/>
+        <text x="${pad + cell + 8}" y="22" font-size="12" font-weight="700" fill="var(--on-surface)">1目盛り = ${cfg.scaleN}N</text>
+      `;
+
+      // Scene objects
+      let sceneSvg = '';
+      if (cfg.scene === 'gravity-ball') {
+        const cx = pad + 4 * cell;
+        const cy = pad + 2 * cell;
+        sceneSvg = `
+          <circle cx="${cx}" cy="${cy}" r="${cell}" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <text x="${cx + cell + 8}" y="${cy + 4}" font-size="12" font-weight="700" fill="var(--on-surface)">300gの球</text>
+        `;
+      } else if (cfg.scene === 'hand-box') {
+        const bx = pad + 3 * cell;
+        const by = pad + 3 * cell;
+        sceneSvg = `
+          <rect x="${bx}" y="${by}" width="${cell * 2}" height="${cell * 2}" rx="3" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <text x="${pad + 4 * cell}" y="${pad + 4 * cell + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">400g</text>
+          <path d="M ${pad + 2.5 * cell} ${pad + 5 * cell + 8} Q ${pad + 4 * cell} ${pad + 5 * cell - 2} ${pad + 5.5 * cell} ${pad + 5 * cell + 8} L ${pad + 5.5 * cell} ${pad + 5.5 * cell} L ${pad + 2.5 * cell} ${pad + 5.5 * cell} Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="${pad + 4 * cell}" y="${pad + 6 * cell}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">手のひら</text>
+        `;
+      } else if (cfg.scene === 'hand-string') {
+        sceneSvg = `
+          <!-- String & Block -->
+          <rect x="${pad + 5 * cell}" y="${pad + 2 * cell}" width="${cell * 2}" height="${cell * 2}" rx="3" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <text x="${pad + 6 * cell}" y="${pad + 3 * cell + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">物体</text>
+          <line x1="${pad + 3 * cell}" y1="${pad + 3 * cell}" x2="${pad + 5 * cell}" y2="${pad + 3 * cell}" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="${pad + 4 * cell}" y="${pad + 3 * cell - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface-variant)">糸</text>
+          <!-- Hand holding string at (3,3) -->
+          <rect x="${pad + 2.4 * cell}" y="${pad + 2.6 * cell}" width="${cell * 0.7}" height="${cell * 0.8}" rx="8" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="${pad + 2.75 * cell}" y="${pad + 4 * cell}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">手</text>
+        `;
+      }
+
+      // Snap intersection dots for visual guidance
+      let dots = '';
+      for (let c = 0; c <= cfg.cols; c++) {
+        for (let r = 0; r <= cfg.rows; r++) {
+          dots += `<circle cx="${pad + c * cell}" cy="${pad + r * cell}" r="2" fill="var(--outline-variant)"/>`;
+        }
+      }
+
+      // Helper to render vector arrow
+      function renderArrow(sx, sy, ex, ey, color, isDashed, label) {
+        const x1 = pad + sx * cell;
+        const y1 = pad + sy * cell;
+        const x2 = pad + ex * cell;
+        const y2 = pad + ey * cell;
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = 12;
+        const ax1 = x2 - headLen * Math.cos(angle - Math.PI / 6);
+        const ay1 = y2 - headLen * Math.sin(angle - Math.PI / 6);
+        const ax2 = x2 - headLen * Math.cos(angle + Math.PI / 6);
+        const ay2 = y2 - headLen * Math.sin(angle + Math.PI / 6);
+        const dashAttr = isDashed ? `stroke-dasharray="5 4"` : '';
+        return `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="4" stroke-linecap="round" ${dashAttr}/>
+          <polygon points="${x2},${y2} ${ax1},${ay1} ${ax2},${ay2}" fill="${color}"/>
+          <circle cx="${x1}" cy="${y1}" r="6" fill="${color}" stroke="var(--surface-container-low)" stroke-width="2"/>
+          ${label ? `<text x="${(x1 + x2) / 2 + 10}" y="${(y1 + y2) / 2 - 8}" font-size="12" font-weight="800" fill="${color}">${label}</text>` : ''}
+        `;
+      }
+
+      let arrowsSvg = '';
+      if (ans) {
+        const u = ans.userChoice;
+        const t = cfg.target;
+        if (!ans.isCorrect) {
+          arrowsSvg += renderArrow(u.start.x, u.start.y, u.end.x, u.end.y, 'var(--error)', true, `あなたの作図`);
+          arrowsSvg += renderArrow(t.sx, t.sy, t.ex, t.ey, 'var(--positive)', false, `模範解答`);
+        } else {
+          arrowsSvg += renderArrow(u.start.x, u.start.y, u.end.x, u.end.y, 'var(--positive)', false, `正解！`);
+        }
+      } else if (draft && draft.start) {
+        const sx = pad + draft.start.x * cell;
+        const sy = pad + draft.start.y * cell;
+        if (draft.end) {
+          arrowsSvg += renderArrow(draft.start.x, draft.start.y, draft.end.x, draft.end.y, 'var(--data-2)', false, '');
+        } else {
+          arrowsSvg += `<circle cx="${sx}" cy="${sy}" r="7" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2"/>`;
+        }
+      }
+
+      return `
+        <svg id="draw-svg-${q.id}" class="grid-svg" viewBox="0 0 ${vbW} ${vbH}" onclick="handleGridClick(event, '${q.id}')" role="img" aria-label="作図用方眼グリッド">
+          <rect x="${pad}" y="${pad}" width="${cfg.cols * cell}" height="${cfg.rows * cell}" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          ${sceneSvg}
+          ${gridLines}
+          ${dots}
+          ${scaleBar}
+          ${arrowsSvg}
+        </svg>
+      `;
+    }
+
+    function describeDirection(dx, dy) {
+      if (dx === 0 && dy > 0) return `真下`;
+      if (dx === 0 && dy < 0) return `真上`;
+      if (dy === 0 && dx < 0) return `左向き`;
+      if (dy === 0 && dx > 0) return `右向き`;
+      return `斜め向き`;
+    }
+
+    // =========================================================
+    // 7. Rendering Functions
+    // =========================================================
+    function renderStats() {
+      const total = QUESTIONS.length;
+      const answeredKeys = Object.keys(appState.answers);
+      const answeredCount = answeredKeys.length;
+      const correctCount = answeredKeys.filter(function (k) { return appState.answers[k].isCorrect; }).length;
+      const remainCount = total - answeredCount;
+
+      const drawQs = QUESTIONS.filter(function (q) { return q.type === 'draw'; });
+      const drawCorrect = drawQs.filter(function (q) {
+        return appState.answers[q.id] && appState.answers[q.id].isCorrect;
+      }).length;
+
+      const scoreEl = document.getElementById('stat-score');
+      const ansEl = document.getElementById('stat-answered');
+      const rateEl = document.getElementById('stat-rate');
+      const rateNoteEl = document.getElementById('stat-rate-note');
+      const drawEl = document.getElementById('stat-draw');
+      const remainEl = document.getElementById('stat-remain');
+      const streakEl = document.getElementById('stat-streak');
+
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${total}`;
+      if (ansEl) ansEl.textContent = `解答済み ${answeredCount}問（要復習 ${answeredCount - correctCount}問）`;
+
+      if (answeredCount === 0) {
+        if (rateEl) rateEl.textContent = `--%`;
+        if (rateNoteEl) {
+          rateNoteEl.textContent = `まずは1問解いてみよう`;
+          rateNoteEl.className = `stat-note`;
+        }
+      } else {
+        const pct = Math.round((correctCount / answeredCount) * 100);
+        if (rateEl) rateEl.textContent = `${pct}%`;
+        if (rateNoteEl) {
+          if (pct >= 80) {
+            rateNoteEl.textContent = `バッチリ！よく理解できています`;
+            rateNoteEl.className = `stat-note stat-note--ok`;
+          } else {
+            rateNoteEl.textContent = `解説を読んでつまずきを克服しよう`;
+            rateNoteEl.className = `stat-note`;
+          }
+        }
+      }
+
+      if (drawEl) drawEl.textContent = `${drawCorrect} / ${drawQs.length}`;
+      if (remainEl) remainEl.textContent = remainCount === 0 ? `完了！` : `${remainCount}問`;
+      if (streakEl) {
+        streakEl.textContent = correctCount === total ? `全問マスター達成！` : `目標：全単元マスター`;
+        streakEl.className = correctCount === total ? `stat-note stat-note--ok` : `stat-note`;
+      }
+    }
+
+    function renderUnitTabs() {
+      const container = document.getElementById('unit-tabs');
+      if (!container) return;
+
+      container.innerHTML = UNITS.map(function (u) {
+        const unitQs = u.id === 'all' ? QUESTIONS : QUESTIONS.filter(function (q) { return q.unit === u.id; });
+        const correctCnt = unitQs.filter(function (q) {
+          return appState.answers[q.id] && appState.answers[q.id].isCorrect;
+        }).length;
+        const activeClass = appState.activeUnit === u.id ? 'is-active' : '';
+        return `
+          <button type="button" role="tab" aria-selected="${appState.activeUnit === u.id}" class="unit-btn ${activeClass}" onclick="selectUnit('${u.id}')">
+            <span>${u.label}</span>
+            <span class="unit-count">${correctCnt}/${unitQs.length}</span>
+          </button>
+        `;
+      }).join('');
+
+      const mAll = document.getElementById('mode-all');
+      const mUn = document.getElementById('mode-unanswered');
+      const mWr = document.getElementById('mode-wrong');
+      if (mAll) mAll.classList.toggle('is-active', appState.filterMode === 'all');
+      if (mUn) mUn.classList.toggle('is-active', appState.filterMode === 'unanswered');
+      if (mWr) mWr.classList.toggle('is-active', appState.filterMode === 'wrong');
+    }
+
+    function renderStepper() {
+      const list = getFilteredQuestions();
+      const titleEl = document.getElementById('stepper-title');
+      const gridEl = document.getElementById('stepper-grid');
+      if (!gridEl) return;
+
+      const unitObj = UNITS.find(function (u) { return u.id === appState.activeUnit; });
+      if (titleEl) {
+        titleEl.textContent = `${unitObj ? unitObj.label : ''}（該当 ${list.length}問）`;
+      }
+
+      if (list.length === 0) {
+        gridEl.innerHTML = `<span style="font-size:0.875rem; color:var(--on-surface-variant);">該当する問題はありません</span>`;
+        return;
+      }
+
+      gridEl.innerHTML = list.map(function (q) {
+        const globalNum = QUESTIONS.findIndex(function (x) { return x.id === q.id; }) + 1;
+        const ans = appState.answers[q.id];
+        let cls = 'step-num';
+        let mark = '';
+        if (ans) {
+          cls += ans.isCorrect ? ' is-correct' : ' is-wrong';
+          mark = ans.isCorrect ? '○' : '×';
+        }
+        if (q.id === appState.currentQuestionId) {
+          cls += ' is-current';
+        }
+        return `
+          <button type="button" class="${cls}" onclick="goToQuestion('${q.id}')" aria-label="第${globalNum}問 ${q.title}">
+            <span>${globalNum}</span>${mark ? `<span>${mark}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderUnitGuide(currentQ) {
+      const guideKey = appState.activeUnit !== 'all'
+        ? appState.activeUnit
+        : (currentQ ? currentQ.unit : 'u1');
+      const unitObj = UNITS.find(function (u) { return u.id === guideKey; });
+      const titleEl = document.getElementById('guide-summary-title');
+      const bodyEl = document.getElementById('unit-guide-body');
+      if (!bodyEl) return;
+
+      if (titleEl && unitObj) {
+        titleEl.textContent = `【要点まとめ】${unitObj.label}（クリックしてヒントを見る）`;
+      }
+
+      const items = UNIT_GUIDES[guideKey] || [];
+      bodyEl.innerHTML = items.map(function (item) {
+        const content = item.items
+          ? `<ul>${item.items.map(function (li) { return `<li>${li}</li>`; }).join('')}</ul>`
+          : `<p>${item.text}</p>`;
+        return `
+          <div class="guide-item">
+            <h4>${item.title}</h4>
+            ${content}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWorkspace() {
+      const container = document.getElementById('workspace');
+      if (!container) return;
+
+      const list = getFilteredQuestions();
+      const q = ensureValidCurrentQuestion();
+      renderUnitGuide(q);
+
+      if (!q || list.length === 0) {
+        const msg = appState.filterMode === 'wrong'
+          ? `間違えた問題は現在ありません！素晴らしい理解度です。`
+          : `未解答の問題はありません！すべての問題に解答しました。`;
+        container.innerHTML = `
+          <div class="empty-card">
+            <h2 style="margin:0;">${msg}</h2>
+            <p style="margin:0; color:var(--on-surface-variant);">すべての問題を表示して、もう1度復習したりスコアを確認したりできます。</p>
+            <button type="button" class="btn btn--primary" onclick="setFilterMode('all')">すべての問題を表示する</button>
+          </div>
+        `;
+        return;
+      }
+
+      const globalNum = QUESTIONS.findIndex(function (x) { return x.id === q.id; }) + 1;
+      const unitObj = UNITS.find(function (u) { return u.id === q.unit; });
+      const ans = appState.answers[q.id];
+      const hasDiagram = Boolean(q.diagram);
+
+      // Build Table HTML if present
+      let tableHtml = '';
+      if (q.table) {
+        tableHtml = `
+          <table class="riso-table">
+            <thead>
+              <tr>${q.table.headers.map(function (h) { return `<th>${h}</th>`; }).join('')}</tr>
+            </thead>
+            <tbody>
+              ${q.table.rows.map(function (r) {
+                return `<tr>${r.map(function (c) { return `<td>${c}</td>`; }).join('')}</tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Build Interactive Question Body
+      let interactionHtml = '';
+      if (q.type === 'single') {
+        interactionHtml = `
+          <div class="options-list">
+            ${q.options.map(function (opt) {
+              let cls = 'option-btn';
+              if (ans) {
+                if (opt.key === q.answer) {
+                  cls += ' is-correct';
+                } else if (opt.key === ans.userChoice && !ans.isCorrect) {
+                  cls += ' is-wrong';
+                }
+              }
+              return `
+                <button type="button" class="${cls}" ${ans ? 'disabled' : ''} onclick="answerSingle('${q.id}', '${opt.key}')">
+                  <span class="option-key">${opt.key}</span>
+                  <span>${opt.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'multi') {
+        const draft = Array.isArray(appState.drafts[q.id]) ? appState.drafts[q.id] : [];
+        interactionHtml = `
+          <div class="options-grid-2">
+            ${q.options.map(function (opt) {
+              let cls = 'option-btn';
+              let isChecked = false;
+              if (ans) {
+                const chosen = ans.userChoice.indexOf(opt.key) >= 0;
+                const correct = q.answer.indexOf(opt.key) >= 0;
+                isChecked = chosen;
+                if (chosen && correct) cls += ' is-correct';
+                else if (chosen && !correct) cls += ' is-wrong';
+                else if (!chosen && correct) cls += ' is-missed';
+              } else {
+                isChecked = draft.indexOf(opt.key) >= 0;
+                if (isChecked) cls += ' is-selected';
+              }
+              return `
+                <button type="button" class="${cls}" ${ans ? 'disabled' : ''} onclick="toggleMultiOption('${q.id}', '${opt.key}')">
+                  <span class="option-key">${isChecked ? '✓' : ''}</span>
+                  <span>${opt.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${validationErrorMsg ? `<p class="inline-error">${validationErrorMsg}</p>` : ''}
+          ${!ans ? `
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn--primary" onclick="submitMulti('${q.id}')">えらんだ内容で判定する</button>
+            </div>
+          ` : ''}
+        `;
+      } else if (q.type === 'numeric') {
+        interactionHtml = `
+          <div class="input-group-list">
+            ${q.fields.map(function (f) {
+              const savedVal = ans ? ans.userChoice[f.id] : '';
+              const fieldOk = ans && ans.fieldResults ? ans.fieldResults[f.id] : null;
+              let borderStyle = '';
+              if (fieldOk === true) borderStyle = 'border-color: var(--positive); background: var(--positive-bg);';
+              if (fieldOk === false) borderStyle = 'border-color: var(--error); background: var(--error-bg);';
+              return `
+                <div class="field-block">
+                  <label class="field-label" for="num-${q.id}-${f.id}">${f.label}</label>
+                  <div class="field-row">
+                    <input
+                      id="num-${q.id}-${f.id}"
+                      class="field-input"
+                      type="text"
+                      inputmode="decimal"
+                      value="${savedVal}"
+                      ${ans ? 'disabled' : ''}
+                      style="${borderStyle}"
+                      onkeydown="handleNumericKeydown(event, '${q.id}')"
+                    >
+                    <span class="field-unit">${f.unit}</span>
+                  </div>
+                  ${ans && !fieldOk ? `<span style="font-size:0.8125rem; font-weight:700; color:var(--positive);">正解：${f.answer} ${f.unit}</span>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${validationErrorMsg ? `<p class="inline-error">${validationErrorMsg}</p>` : ''}
+          ${!ans ? `
+            <button type="button" class="btn btn--primary" onclick="submitNumeric('${q.id}')">答えを判定する</button>
+          ` : ''}
+        `;
+      } else if (q.type === 'draw') {
+        const draft = appState.drafts[q.id] || { start: null, end: null };
+        const activeStart = ans ? ans.userChoice.start : draft.start;
+        const activeEnd = ans ? ans.userChoice.end : draft.end;
+
+        let dirText = `--`;
+        let lenText = `--`;
+        if (activeStart && activeEnd) {
+          const dx = activeEnd.x - activeStart.x;
+          const dy = activeEnd.y - activeStart.y;
+          dirText = describeDirection(dx, dy);
+          const dist = Math.hypot(dx, dy);
+          lenText = `${Math.round(dist * 10) / 10} N（${Math.round(dist * 10) / 10}目盛り）`;
+        }
+
+        const startChipCls = ans
+          ? 'step-chip is-done'
+          : (drawStepMode === 'start' ? 'step-chip is-active' : (activeStart ? 'step-chip is-done' : 'step-chip'));
+        const endChipCls = ans
+          ? 'step-chip is-done'
+          : (drawStepMode === 'end' && activeStart ? 'step-chip is-active' : (activeEnd ? 'step-chip is-done' : 'step-chip'));
+
+        interactionHtml = `
+          <div class="drawer-layout">
+            <div class="grid-canvas-wrap">
+              ${buildDrawGridSvg(q, draft, ans)}
+            </div>
+            <div class="drawer-panel">
+              <div class="step-indicator">
+                <button type="button" class="${startChipCls}" ${ans ? 'disabled' : ''} onclick="setDrawMode('start')" style="cursor:pointer; text-align:left;">
+                  <span>1. 作用点（・）をクリック</span>
+                  <span>${activeStart ? `(${activeStart.x}, ${activeStart.y})` : `未選択`}</span>
+                </button>
+                <button type="button" class="${endChipCls}" ${ans || !activeStart ? 'disabled' : ''} onclick="setDrawMode('end')" style="cursor:pointer; text-align:left;">
+                  <span>2. 矢印の先（向き・長さ）をクリック</span>
+                  <span>${activeEnd ? `(${activeEnd.x}, ${activeEnd.y})` : `未選択`}</span>
+                </button>
+              </div>
+              <div class="readout-box">
+                <div>現在の作図データ：</div>
+                <div>・作用点：${activeStart ? `設定済み` : `未設定`}</div>
+                <div>・向き：${dirText}</div>
+                <div>・大きさ：${lenText}</div>
+              </div>
+              ${validationErrorMsg ? `<p class="inline-error">${validationErrorMsg}</p>` : ''}
+              ${!ans ? `
+                <div class="drawer-actions">
+                  <button type="button" class="btn btn--primary" onclick="submitDraw('${q.id}')">この作図で判定する</button>
+                  <button type="button" class="btn btn--ghost" onclick="clearDrawDraft('${q.id}')">やり直す</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // Build Feedback / Explanation HTML
+      let feedbackHtml = '';
+      if (ans) {
+        const verdictTitle = ans.isCorrect ? `◎ 正解！よくできました` : `△ おしい！解説を確認しよう`;
+        const panelCls = ans.isCorrect ? `feedback-panel feedback-panel--correct` : `feedback-panel feedback-panel--wrong`;
+        const titleCls = ans.isCorrect ? `feedback-verdict feedback-verdict--correct` : `feedback-verdict feedback-verdict--wrong`;
+
+        let drawChecklistHtml = '';
+        if (q.type === 'draw' && ans.drawChecks) {
+          const dc = ans.drawChecks;
+          drawChecklistHtml = `
+            <div class="checklist-row">
+              <span class="check-badge ${dc.pointOk ? 'check-badge--ok' : 'check-badge--ng'}">
+                作用点（${q.drawConfig.target.pointName}）：${dc.pointOk ? '○ 正解' : '× 位置がちがいます'}
+              </span>
+              <span class="check-badge ${dc.dirOk ? 'check-badge--ok' : 'check-badge--ng'}">
+                力の向き（${q.drawConfig.target.dirLabel}）：${dc.dirOk ? '○ 正解' : '× 向きがちがいます'}
+              </span>
+              <span class="check-badge ${dc.lenOk ? 'check-badge--ok' : 'check-badge--ng'}">
+                力の大きさ（${q.drawConfig.target.len}N）：${dc.lenOk ? '○ 正解' : '× 長さがちがいます'}
+              </span>
+            </div>
+          `;
+        }
+
+        feedbackHtml = `
+          <div class="${panelCls}">
+            <div class="feedback-head">
+              <h3 class="${titleCls}">${verdictTitle}</h3>
+              <button type="button" class="btn btn--ghost" onclick="retryQuestion('${q.id}')">この問題を解き直す</button>
+            </div>
+            ${drawChecklistHtml}
+            <div class="explain-box">
+              <h4>わかりやすい解説</h4>
+              <p>${q.explain}</p>
+              <div class="trap-note">
+                <strong>つまずき注意：</strong>${q.trap}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const currentIdx = list.findIndex(function (x) { return x.id === q.id; });
+      const prevDisabled = list.length <= 1;
+
+      container.innerHTML = `
+        <article class="ink-block">
+          <div class="q-meta">
+            <div class="q-badges">
+              <span class="stamp">第${globalNum}問 / 全${QUESTIONS.length}問</span>
+              <span class="stamp stamp--yellow">${unitObj ? unitObj.short : ''}</span>
+            </div>
+            <span class="q-level">${q.level}</span>
+          </div>
+
+          <div class="${hasDiagram ? 'q-body-grid' : 'q-body-grid q-body-grid--single'}">
+            <div>
+              <h2 class="q-title">${q.title}</h2>
+              <p class="q-prompt">${q.prompt}</p>
+              ${tableHtml}
+              ${!hasDiagram ? interactionHtml : ''}
+            </div>
+            ${hasDiagram ? buildQuestionDiagram(q) : ''}
+          </div>
+
+          ${hasDiagram ? interactionHtml : ''}
+          ${feedbackHtml}
+
+          <div class="q-footer">
+            <button type="button" class="btn btn--ghost" ${prevDisabled ? 'disabled' : ''} onclick="goRelative(-1)">← 前の問題</button>
+            <span style="font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant);">
+              表示リスト ${currentIdx + 1} / ${list.length}
+            </span>
+            <button type="button" class="btn btn--secondary" ${prevDisabled ? 'disabled' : ''} onclick="goRelative(1)">次の問題へ →</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMasteryBars() {
+      const container = document.getElementById('mastery-bars');
+      if (!container) return;
+
+      container.innerHTML = UNITS.slice(1).map(function (u) {
+        const unitQs = QUESTIONS.filter(function (q) { return q.unit === u.id; });
+        const total = unitQs.length;
+        const correct = unitQs.filter(function (q) {
+          return appState.answers[q.id] && appState.answers[q.id].isCorrect;
+        }).length;
+        const wrong = unitQs.filter(function (q) {
+          return appState.answers[q.id] && !appState.answers[q.id].isCorrect;
+        }).length;
+
+        const pctCorrect = Math.round((correct / total) * 100);
+        const pctWrong = Math.round((wrong / total) * 100);
+
+        return `
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span>${u.label}</span>
+              <span style="font-family:var(--font-label); font-variant-numeric:tabular-nums;">正解 ${correct} / ${total}（要復習 ${wrong}）</span>
+            </div>
+            <div class="bar-track" role="img" aria-label="${u.label} 正解${correct}問 要復習${wrong}問">
+              <div class="bar-fill-correct" style="width:${pctCorrect}%"></div>
+              <div class="bar-fill-wrong" style="width:${pctWrong}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderStats();
+      renderUnitTabs();
+      renderStepper();
+      renderWorkspace();
+      renderMasteryBars();
+    }
+
+    // Boot
+    initApp();
+  </script>
+</body>
+</html>
